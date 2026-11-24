@@ -1,18 +1,31 @@
 {
   "$schema": "node_modules/turbo/schema.json",
-  "globalPassThroughEnv": ["NODE_ENV"],
-  "concurrency": "1",
+  "globalPassThroughEnv": [
+    "NODE_ENV"
+  ],
+  "concurrency": "3",
   "tasks": {
     "lint": {},
-    "lint:fix": { "cache": false },
+    "lint:fix": {
+      "cache": false
+    },
     "ts:check": {},
     "test": {},
     "test:unit": {},
     "build:prepare": {},
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": ["dist/**", "build/**"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**",
+        "build/**"
+      ]
     },
-    "dev": { "persistent": true, "cache": false }
+    "dev": {
+      "persistent": true,
+      "cache": false,
+      "description": "Run the development server"
+    }
   }
 }
