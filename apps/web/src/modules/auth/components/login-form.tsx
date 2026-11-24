@@ -1,27 +1,34 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 
+import { type SignInBody, signInBody } from "@shared/routes/api/auth";
 import { Field, Form } from "@web/form";
-import { toast } from "@web/toast";
 
 import { routes } from "@/core/routes";
+import { useSignIn } from "@/gen/api/hooks/useSignIn";
 import { useAppForm } from "@/modules/form/lib/app-form";
-import { type SignInSchema, signInSchema } from "@/schemas/auth";
 
 interface LoginFormProps {
 	redirectUrl?: string;
 }
 
-/** Example of a form built with `@web/form`. FIXME: Replace the fake submit with the sign-in call of the API. */
+/** Signs in with an e-mail or a username and a password. An unverified e-mail goes on to the verification. */
 export function LoginForm({ redirectUrl }: LoginFormProps) {
 	const navigate = useNavigate();
+	const { mutateAsync: signIn } = useSignIn();
 
-	const defaultValues: SignInSchema = { email: "", password: "" };
+	const defaultValues: SignInBody = { emailOrUsername: "", password: "" };
 
 	const form = useAppForm({
 		defaultValues,
-		validators: { onChange: signInSchema, onSubmit: signInSchema },
-		onSubmit: async () => {
-			toast.success({ title: "Login de exemplo", description: "Troque pelo login real." });
+		validators: { onChange: signInBody, onSubmit: signInBody },
+		onSubmit: async ({ value }) => {
+			const { user } = await signIn({ data: signInBody.parse(value) });
+
+			if (!user.emailVerified) {
+				await navigate({ to: routes.VERIFY_EMAIL_URL, search: { email: user.email } });
+				return;
+			}
+
 			await navigate({ to: redirectUrl || routes.DEFAULT_AUTHENTICATED_URL });
 		},
 	});
@@ -29,11 +36,11 @@ export function LoginForm({ redirectUrl }: LoginFormProps) {
 	return (
 		<form.AppForm>
 			<Form className="w-full space-y-6">
-				<form.AppField name="email">
+				<form.AppField name="emailOrUsername">
 					{(field) => (
 						<Field>
-							<Field.label>E-mail:</Field.label>
-							<field.TextField placeholder="voce@exemplo.com" />
+							<Field.label>E-mail ou nome de usuário:</Field.label>
+							<field.TextField placeholder="voce@exemplo.com" autoComplete="username" />
 							<Field.error />
 						</Field>
 					)}
@@ -42,13 +49,19 @@ export function LoginForm({ redirectUrl }: LoginFormProps) {
 					{(field) => (
 						<Field>
 							<Field.label>Senha:</Field.label>
-							<field.PasswordField />
+							<field.PasswordField autoComplete="current-password" />
 							<Field.error />
 						</Field>
 					)}
 				</form.AppField>
 				<Form.error />
 				<Form.submitButton>Entrar</Form.submitButton>
+				<p className="text-muted-foreground text-center text-sm">
+					Não tem conta?{" "}
+					<Link to={routes.SIGN_UP_URL} className="text-foreground underline">
+						Criar conta
+					</Link>
+				</p>
 			</Form>
 		</form.AppForm>
 	);
