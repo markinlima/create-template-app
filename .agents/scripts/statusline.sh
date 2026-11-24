@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Claude Code status line: folder | branch | model + effort | context usage | cache countdown.
+# Claude Code status line: folder | branch | model + effort | context usage | 5h usage | 1h cache countdown.
 # Every field is optional; missing data is simply omitted.
 input=$(cat)
 command -v jq >/dev/null 2>&1 || { printf 'statusline: jq missing'; exit 0; }
 
-IFS='|' read -r cwd proj model effort tokens size tpath cache_exp cache_ttl < <(
+IFS='|' read -r cwd proj model effort tokens size tpath cache_exp cache_ttl five_pct < <(
   printf '%s' "$input" | jq -r '[
     (.workspace.current_dir // .cwd // ""),
     (.workspace.project_dir // ""),
@@ -14,7 +14,8 @@ IFS='|' read -r cwd proj model effort tokens size tpath cache_exp cache_ttl < <(
     (.context_window.context_window_size // "" | tostring),
     (.transcript_path // ""),
     (.prompt_cache.expires_at // "" | tostring),
-    (.prompt_cache.ttl // "")
+    (.prompt_cache.ttl // ""),
+    ((.rate_limits.five_hour.used_percentage // "") | if type == "number" then round | tostring else "" end)
   ] | join("|")' 2>/dev/null
 )
 [ -z "$cwd" ] && cwd=$PWD
@@ -26,6 +27,7 @@ G2=$'\e[38;5;133m'  # branch and git mark: mauve
 G3=$'\e[38;5;68m'   # model and effort: blue
 G4=$'\e[38;5;71m'   # context: green
 G5=$'\e[38;5;172m'  # cache: clay
+G6=$'\e[38;5;109m'  # 5h usage: teal
 R=$'\e[38;5;167m'   # expired cache: muted red
 SEP=" ${D}│${Z} "
 
@@ -75,10 +77,17 @@ if [[ "$tokens" =~ ^[0-9]+$ && "$limit" =~ ^[0-9]+$ && "$limit" -gt 0 ]]; then
   out+="${SEP}${G4}$(fmt "$tokens") / $(fmt "$limit")${Z}"
 fi
 
-# Prompt cache countdown: expires_at from the input, else last assistant message + 1h
+# 5h usage: subscription limit, absent when the input has no rate_limits
+if [[ "$five_pct" =~ ^[0-9]+$ ]]; then
+  out+="${SEP}${G6}5h ${five_pct}%${Z}"
+fi
+
+# 1h prompt cache countdown (the main conversation cache). The 5m cache is
+# used underneath and is not shown, so expires_at counts only when it is 1h;
+# otherwise: last assistant message + 1h.
 printf -v now '%(%s)T' -1
 exp=""
-if [[ "$cache_exp" =~ ^[0-9]+$ ]]; then
+if [[ "$cache_exp" =~ ^[0-9]+$ && "$cache_ttl" == "1h" ]]; then
   exp=$cache_exp
 elif [ -n "$tpath" ] && [ -r "$tpath" ]; then
   ts=$(tail -n 60 "$tpath" 2>/dev/null | jq -Rr 'fromjson? | select(.type=="assistant") | .timestamp // empty' 2>/dev/null | tail -n 1)
@@ -91,7 +100,7 @@ if [ -n "$exp" ]; then
   left=$((exp - now))
   if [ "$left" -gt 0 ]; then
     if [ "$left" -ge 600 ]; then t="$((left / 60))m"; else printf -v t '%d:%02d' $((left / 60)) $((left % 60)); fi
-    out+="${SEP}${G5}cache ${t}${Z}${cache_ttl:+ ${G5}(${cache_ttl})${Z}}"
+    out+="${SEP}${G5}cache ${t}${Z}"
   else
     out+="${SEP}${R}cache expired${Z}"
   fi
