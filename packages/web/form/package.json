@@ -7,7 +7,10 @@
     "--- LINTING ---": "",
     "lint": "bun run ts:check && biome check",
     "ts:check": "bun check",
-    "lint:fix": "biome check --write"
+    "lint:fix": "biome check --write",
+    "--- TESTING ---": "",
+    "test:unit": "bun test",
+    "test": "bun run test:unit"
   },
   "dependencies": {
     "@shared/utils": "workspace:*",
