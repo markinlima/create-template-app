@@ -35,9 +35,29 @@ Run from this folder:
 
 Base UI components, forms, theme, toasts, alerts, infinite list, analytics, ad blocker detection, the SEO and the server of the build, the update checker and shared hooks/utils come from `packages/web/*` (`@web/*`); each has an `AGENTS.md`. App-specific code stays here; libs stay generic. The rules for the web live in `.agents/rules/web/`.
 
+## Authentication
+
+Better Auth runs in the backend; the web never talks to it directly. It uses the REST routes of the API through the generated hooks (`useSignIn`, `useSignUp`, `useVerifyEmail`, `useRequestEmailVerification`, `useSignOut`, `useGetSession`). **Never write a session, token or login flow by hand.**
+
+- The session is a cached query: the `/app` guard reads it with `getSession(queryClient)` (`modules/auth/utils/get-session.ts`), and sign-in, sign-out and e-mail verification keep it up to date in `hooks/custom-hook-options/user/`. An unverified e-mail is sent to `/auth/verify-email`.
+- Forms: `modules/auth/components/` (`login-form`, `sign-up-form`, `verify-email-form`, `sign-out-button`), validated with the schemas of `@shared/routes/api/auth`.
+- Permissions: `AbilityProvider` is mounted in the `/app` route with the session user; show or hide UI with `<Can>` from `@web/authorization`. The `<Can>` in `/app` is an `EXAMPLE:`.
+- An app with no backend removes `modules/auth`, `routes/auth`, `routes/app`'s guard and the `user` hook options (see [using the template](../../docs/using-the-template.md)).
+
+## Internationalization
+
+The locales are defined once, in [`@shared/internationalization`](../../packages/shared/internationalization/AGENTS.md); the texts are this app's own, in `src/modules/internationalization`: one file per area in `messages/` (`settings.ts`, `languages.ts`...), joined in `internationalization.ts` with `defineInternationalization`. Every supported locale is required, with the same keys (a type error, a failing build and a test otherwise). The module also holds `components/language-setting.tsx`.
+
+`bun run type:generate-messages` (run by `dev` and `build:prepare`) writes the inlang project and compiles it with [Paraglide](https://inlang.com/m/gerre34r/library-inlang-paraglideJs) into `src/gen/i18n` (generated, git-ignored, never edited). The app reads the typed `m.<key>()` from `@/gen/i18n/paraglide/messages`; the Vite plugin recompiles in `dev` and `build`.
+
+- **Every user-facing text is a message**, added to every locale. Keys are `snake_case`, grouped by prefix (`settings_`, `auth_`). A new area is a new file in `messages/`, joined in `internationalization.ts`.
+- The language comes from the user's choice (`localStorage`), then the browser, then the base locale (`strategy` in `internationalization.ts`, the app's own); the URL is not localized. `setLocale` reloads the page.
+- A Vite build (the integration tests run one) rewrites `src/gen/i18n/paraglide` as virtual modules, which `tsc` can't read: run `bun run type:generate-messages` again before a type-check.
+- Only the settings page is translated, as an `EXAMPLE:`; the other pages still have literal pt-BR texts to migrate.
+
 ## Placeholders
 
-Every page, text and asset is a placeholder (`FIXME`). The session (`modules/auth/utils/get-session.ts`) is fake and always logged in, the login form only shows a toast, and `openapi.json` has a single `/healthz` operation.
+Every page, text and asset is a placeholder (`FIXME`), and `openapi.json` is the one of the backend template.
 
 ## Memory
 
