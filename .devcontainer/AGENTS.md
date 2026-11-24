@@ -33,7 +33,7 @@ Use a feature for applications or extensive configuration that has its own insta
 - Options are passed from `devcontainer.json` and exposed to `install.sh` as environment variables (e.g. `VERSION`, `USERNAME`).
 - Pin versions in the feature's default and in `devcontainer.json`. Keep the version in sync with CI when a feature mirrors it (e.g. Phase CLI).
 - Prefer a feature over a `dockerfile` `RUN` block whenever the install has options or its own logic.
-- Group tools that share one purpose into one feature. `github-actions-local` installs `act`, `actionlint` and ShellCheck, which lint and run the GitHub Actions workflows locally. Its versions are pinned in `install.sh`, not as options, because each release needs its own checksums.
+- Group tools that share one purpose into one feature. Its versions are pinned in `install.sh`, not as options, because each release needs its own checksums.
 - A feature can depend on another one with `dependsOn` in `devcontainer-feature.json`. `install-android-sdk` uses it to install Java 17 automatically. The version in `dependsOn` is a fixed value: it cannot read an option of the feature. Declaring a different Java version in `devcontainer.json` to override it is not tested yet.
 
 ### `dockerfile`: image-level setup only

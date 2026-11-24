@@ -6,7 +6,6 @@
   "scripts": {
     "--- DEVELOPMENT ---": "",
     "build:prepare": "turbo run build:prepare",
-    "ci:act": "act",
     "--- SCRIPT ---": "",
     "script:setup-project": "bun ./scripts/docker/setup.ts",
     "script:test-project": "bun ./scripts/docker/test.ts",
@@ -17,7 +16,6 @@
     "lint:fix": "biome check --write",
     "ts:check": "turbo run ts:check",
     "typecheck": "bun run ts:check",
-    "ci:lint": "actionlint",
     "ci:check": "bun run --cwd .github/scripts ts:check && bun run --cwd .github/scripts test",
     "--- TESTING ---": "",
     "test": "turbo run test",
