@@ -3,7 +3,7 @@
 	"extends": ["//"],
 	"tasks": {
 		"build:prepare": {
-			"outputs": ["src/gen/api/**", "src/types/routeTree.generated.ts", "src/types/images-types.generated.ts"]
+			"outputs": ["src/gen/api/**", "src/types/routeTree.generated.ts", "src/types/images-types.generated.ts", "src/gen/i18n/**"]
 		},
 		"ts:check": {
 			"dependsOn": ["build:prepare"]
