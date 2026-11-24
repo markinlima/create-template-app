@@ -102,6 +102,10 @@ Better Auth keeps the sessions in the database: the browser holds an httpOnly co
 - Passwords are hashed with bcrypt (`Bun.password`). The `role` can't be chosen by the client (`input: false`).
 - A session lasts 30 days. A password reset ends all of the account's sessions.
 
+### Permissions
+
+Who can do what is defined once, in `@shared/authorization` (CASL), and the web asks the same rules with `<Can>`. A route that needs a permission uses `abilityPlugin()` (`http/plugins/ability-plugin.ts`: `authPlugin()` plus the `ability` of the session user) instead of `authPlugin()`, and checks it with `assertCan({ ability, action, subject })` (`utils/assert-can.ts`), which answers 403. **Never check `session.user.role` by hand and never write a second copy of a rule here.** `DELETE /users/example-posts/:authorId` is the `EXAMPLE:` of it (a user deletes only their own post, an admin any). The roles and subjects in the shared package are an `EXAMPLE:` too; ask before defining the real ones.
+
 The e-mail sending is a placeholder (`src/lib/email.ts`): in development the codes go to the console, in tests nothing is sent, and in production the server refuses to answer until a provider exists.
 
 ## Adding a route
@@ -127,7 +131,7 @@ Helpers that read a response body are typed as `any` on purpose: the assertions 
 
 A real API built on this base has more, and the template leaves it out on purpose. Add them when the project needs them:
 
-- Authorization by role and ability (CASL) and row-level security in Postgres.
+- Row-level security in Postgres. (Authorization by role and ability is in: see Permissions.)
 - Audit logs in the transaction of each change.
 - Observability (Sentry and OpenTelemetry), rate limiting, and the Redis backoff of the sign-in.
 - Password reset, e-mail change and account deletion (the Better Auth endpoints exist; the routes don't).
