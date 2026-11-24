@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "--- DEVELOPMENT ---": "",
+    "dev": "turbo run dev",
     "build:prepare": "turbo run build:prepare",
     "--- SCRIPT ---": "",
     "script:setup-project": "bun ./scripts/docker/setup.ts",
@@ -37,7 +38,9 @@
     "catalog": {
       "@base-ui/react": "^1.8.0",
       "@casl/ability": "^7.0.2",
+      "@casl/react": "^7.1.0",
       "@clack/prompts": "^1.9.0",
+      "@inlang/paraglide-js": "^3.2.2",
       "@faker-js/faker": "^10.6.0",
       "@kubb/cli": "^4.39.3",
       "@kubb/core": "^4.39.3",
