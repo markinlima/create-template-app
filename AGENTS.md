@@ -28,7 +28,7 @@ apps/web            # React SPA (TanStack Router) served by Nitro — see apps/w
 apps/backend        # REST API (Elysia, Drizzle, Better Auth) — see apps/backend/AGENTS.md
 packages/web/*      # web libs: alert, analytics, authorization, detect-adblock, form, infinite-list, seo, server, shared, theme, toast, ui, update
 packages/backend/*  # backend libs: db (Drizzle schema, client, migrations)
-packages/shared/*   # routes (API contracts, OpenAPI models), config (tsconfig base), utils, env, authorization, internationalization (the supported locales and the checks apps run on their messages)
+packages/shared/*   # routes (API contracts, OpenAPI models), config (tsconfig base), utils, env, authorization, lang (the supported locales and the checks apps run on their messages)
 docker-compose*.yml # the project environment: the services and the compose of each app, run by profiles (see docs/docker.md)
 projects.json       # the projects (apps and workers): id, name, description, folder and release ids (see docs/docker.md)
 scripts/            # setup-project (starts the Docker environment), clear, and qa-chrome (Chrome with remote debugging for the chrome-devtools MCP, run on the host)

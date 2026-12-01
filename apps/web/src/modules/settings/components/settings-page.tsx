@@ -1,5 +1,5 @@
 import { m } from "@/gen/i18n/paraglide/messages";
-import { LanguageSetting } from "@/modules/internationalization/components/language-setting";
+import { LanguageSetting } from "@/modules/lang/components/language-setting";
 import { ReducedMotionSetting } from "@/modules/settings/components/reduced-motion-setting";
 
 /**
