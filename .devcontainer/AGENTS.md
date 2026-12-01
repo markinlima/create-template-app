@@ -12,7 +12,7 @@ The Dev Container used to develop this project: a Docker image, a Docker Compose
 .devcontainer/
 ├── devcontainer.json        # entry point: wires everything, port names, features, IDE extensions
 ├── docker-compose.yml       # service definition: build, env, volumes, network
-├── dockerfile               # base image and image-level setup
+├── Dockerfile               # base image and image-level setup
 ├── hooks/                   # lifecycle scripts (host and container)
 │   ├── initialize.sh        # runs on the HOST, before the container is built
 │   ├── post-create.sh       # runs INSIDE the container, once after creation
@@ -32,13 +32,13 @@ Use a feature for applications or extensive configuration that has its own insta
 - Each feature is a folder with `devcontainer-feature.json` (id, version, options) and `install.sh`.
 - Options are passed from `devcontainer.json` and exposed to `install.sh` as environment variables (e.g. `VERSION`, `USERNAME`).
 - Pin versions in the feature's default and in `devcontainer.json`. Keep the version in sync with CI when a feature mirrors it (e.g. Phase CLI).
-- Prefer a feature over a `dockerfile` `RUN` block whenever the install has options or its own logic.
+- Prefer a feature over a `Dockerfile` `RUN` block whenever the install has options or its own logic.
 - Group tools that share one purpose into one feature. Its versions are pinned in `install.sh`, not as options, because each release needs its own checksums.
 - A feature can depend on another one with `dependsOn` in `devcontainer-feature.json`. `install-android-sdk` uses it to install Java 17 automatically. The version in `dependsOn` is a fixed value: it cannot read an option of the feature. Declaring a different Java version in `devcontainer.json` to override it is not tested yet.
 
-### `dockerfile`: image-level setup only
+### `Dockerfile`: image-level setup only
 
-Keep in the `dockerfile` only:
+Keep in the `Dockerfile` only:
 
 - the base image and its tag;
 - image-level configuration (users and groups, `USER`, `WORKDIR`, `EXPOSE`, `CMD`);
@@ -68,20 +68,20 @@ The compose file defines only:
 
 Two service settings are exceptions and stay here on purpose:
 
-- **`build`** (pointing to `dockerfile`): the compose service builds the image from this folder, so the build reference belongs with the service.
+- **`build`** (pointing to `Dockerfile`): the compose service builds the image from this folder, so the build reference belongs with the service.
 - **`privileged: true`**: gives the container access to host system resources, such as USB devices (`/dev/bus/usb`) for `adb`, and it is needed by the Android SDK tooling.
 
 Do not add other service settings here without a reason.
 
 ### `docker-compose.local.yml`: local override per developer
 
-`devcontainer.json` loads it after `docker-compose.yml`. It is in `.gitignore`, and `hooks/initialize.sh` creates an empty one if missing. It changes the devcontainer's behavior on this machine only. Its main use is publishing ports to the host, bound to `127.0.0.1`, because Zed does not forward ports like VS Code.
+`devcontainer.json` loads it after `docker-compose.yml`. It is in `.gitignore`, and `hooks/initialize.sh` creates a default one if missing. It holds what one developer needs on this machine: env vars, ports, volumes and other compose settings of a service. Publishing a port to the host, bound to `127.0.0.1`, is one example.
 
 - Default: no port is published. Containers talk to each other on the `development-net` network by service name.
 - Publish only what you need now. A host port can be used by one container at a time.
 - Publish a service's port in the file of the project that defines that service. A port of a service defined elsewhere cannot be published here.
 - `forwardPorts` in `devcontainer.json` is for IDE labels and forwarding. Its key format is `service:port` (e.g. `backend:3333`). The `-L` style (`3333:backend:3333`) is SSH syntax and is not valid there.
-- Zed publishes `forwardPorts` as Docker ports on `0.0.0.0` until [PR #63899](https://github.com/zed-industries/zed/pull/63899) is merged. Until then, publish in this file instead of relying on `forwardPorts` for host access.
+- Note for Zed: it publishes `forwardPorts` as Docker ports on `0.0.0.0` until [PR #63899](https://github.com/zed-industries/zed/pull/63899) is merged. Until then, publish host ports in this file instead of relying on `forwardPorts`.
 
 **Why not in `devcontainer.json`?** The compose file is easier to read and document on its own, and it defines the services the same way outside the Dev Containers tooling. Some IDEs and tools do not fully follow the Dev Containers standard, so keeping these definitions in compose improves compatibility. `devcontainer.json` keeps the parts that only Dev Containers understands.
 
@@ -102,11 +102,11 @@ Port keys follow the pattern `<compose-service>:<port>` for ports inside another
 
 - **Always build and start the container with the devcontainer CLI** (`devcontainer up --workspace-folder .`), not with an IDE's own build button. The build must be the same in every IDE (VS Code, Zed, JetBrains, etc.).
 - **If `devcontainer` is not installed, stop and ask the user to install it** (`npm install -g @devcontainers/cli`). Do not fall back to an IDE build.
-- Use `--remove-existing-container` to recreate the container after changing `dockerfile`, compose files or features.
+- Use `--remove-existing-container` to recreate the container after changing `Dockerfile`, compose files or features.
 
 ## Rules when changing this folder
 
-- **Bump `containerVersion`** in `devcontainer.json` (`containerEnv`) every time `dockerfile`, `docker-compose.yml` or `features` change, so IDEs detect the drift and offer a rebuild.
+- **Bump `containerVersion`** in `devcontainer.json` (`containerEnv`) every time `Dockerfile`, `docker-compose.yml` or `features` change, so IDEs detect the drift and offer a rebuild.
 - **Never put secrets here.** Use placeholders marked `FIXME` (e.g. `PHASE_HOST`) and let each developer provide real values from their host.
 - **Keep `initialize.sh` and compose in sync**: the network name used in compose (`development-net`) must match the one created by the hook.
 - **Keep hooks and features portable**: no host-specific paths, and use `set -euo pipefail` as the existing scripts do.
