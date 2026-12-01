@@ -1,11 +1,11 @@
 import { describe, expect, it } from "bun:test";
 
-import { defineInternationalization } from "./define-internationalization";
+import { defineLang } from "./define-lang";
 import { getParaglideOptions } from "./get-paraglide-options";
 
 describe("getParaglideOptions", () => {
   it("points the project and the output inside the output folder of the app", () => {
-    const config = defineInternationalization({
+    const config = defineLang({
       output: "./src/gen/i18n",
       locales: { "pt-BR": { title: "Oi" }, en: { title: "Hi" } },
     });

@@ -10,7 +10,7 @@
 		"serve": "PORT=${PORT:-5173} bun dist/server/index.mjs",
 		"--- API ---": "",
 		"type:generate-types": "bun --sequential type:generate-images-type type:generate-messages type:create-route-tree",
-		"type:generate-messages": "bun ./scripts/generate-internationalization.ts",
+		"type:generate-messages": "bun ./scripts/generate-lang.ts",
 		"type:create-route-tree": "tsr generate",
 		"type:generate-images-type": "bun ./scripts/generate-images-type.ts",
 		"tool:kubb": "kubb generate --config ./kubb.config.ts && bun ./scripts/patch-kubb.ts && bun check:api",
@@ -91,7 +91,7 @@
 	},
 	"devDependencies": {
 		"@inlang/paraglide-js": "catalog:",
-		"@shared/internationalization": "workspace:*",
+		"@shared/lang": "workspace:*",
 		"@types/bun": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",

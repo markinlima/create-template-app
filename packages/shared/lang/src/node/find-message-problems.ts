@@ -1,10 +1,10 @@
 import { baseLocale, locales } from "../constants/locales";
-import type { InternationalizationConfig } from "../types/internationalization-options";
+import type { LangConfig } from "../types/lang-options";
 
 /** Options of {@link findMessageProblems}. */
 export interface FindMessageProblemsOptions {
   /** The texts of the app, by locale. */
-  locales: InternationalizationConfig["locales"];
+  locales: LangConfig["locales"];
 }
 
 /**

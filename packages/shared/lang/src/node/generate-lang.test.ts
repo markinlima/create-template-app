@@ -4,8 +4,8 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it } from "bun:test";
 
-import { defineInternationalization } from "../utils/define-internationalization";
-import { generateInternationalization } from "./generate-internationalization";
+import { defineLang } from "../utils/define-lang";
+import { generateLang } from "./generate-lang";
 
 let dir = "";
 
@@ -13,15 +13,15 @@ afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
-describe("generateInternationalization", () => {
+describe("generateLang", () => {
   it("writes the project and compiles the messages inside the output folder", async () => {
     dir = await mkdtemp(path.join(tmpdir(), "i18n-"));
-    const config = defineInternationalization({
+    const config = defineLang({
       output: "gen/i18n",
       locales: { "pt-BR": { title: "Oi" }, en: { title: "Hi" } },
     });
 
-    await generateInternationalization(config, { cwd: dir });
+    await generateLang(config, { cwd: dir });
 
     const settings = JSON.parse(
       await readFile(
@@ -54,15 +54,15 @@ describe("generateInternationalization", () => {
 
   it("refuses an incomplete app and writes nothing", async () => {
     dir = await mkdtemp(path.join(tmpdir(), "i18n-"));
-    const config = defineInternationalization({
+    const config = defineLang({
       output: "gen/i18n",
       // @ts-expect-error: the keys differ, to prove the check also runs without the types
       locales: { "pt-BR": { title: "Oi" }, en: {} },
     });
 
-    await expect(
-      generateInternationalization(config, { cwd: dir }),
-    ).rejects.toThrow("en: missing the key title");
+    await expect(generateLang(config, { cwd: dir })).rejects.toThrow(
+      "en: missing the key title",
+    );
     expect(
       await Bun.file(
         path.join(dir, "gen/i18n/project/messages/en.json"),

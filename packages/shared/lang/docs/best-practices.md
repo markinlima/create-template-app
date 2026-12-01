@@ -1,9 +1,9 @@
-# Best practices for `@shared/internationalization`
+# Best practices for `@shared/lang`
 
 ## Recipes from the app
 
 - **Texts in areas.** `apps/web` keeps one file per area of messages (settings, languages...), each with a `pt-BR` and an `en`
-  object, and joins them with spreads in its `defineInternationalization` call.
+  object, and joins them with spreads in its `defineLang` call.
 - **Generated code is not committed.** The output folder is git-ignored, and the generation script runs before the type-check and the build.
 - **One compile per app.** Each app compiles its own messages with its own `strategy`, so it bundles only the messages it uses.
 - **Use `m.<key>()` in components.** Keys that do not exist are type errors, so a typo does not reach the browser.
@@ -14,7 +14,7 @@
 - Use `snake_case` keys, grouped by a prefix that names the area (`settings_title` in the settings file, `language_english` in the languages file).
 - Keep the default strategy unless the app has a reason to change it. It remembers the choice of the user, then uses the
   browser language, then the base locale.
-- Run `generateInternationalization` in a script of the app (`type:generate-messages`, for example) and call it before
+- Run `generateLang` in a script of the app (`type:generate-messages`, for example) and call it before
   `ts:check` and `build`.
 
 ## Adding a key
@@ -39,8 +39,8 @@
 
 ## Edge cases
 
-- `defineInternationalization` removes trailing slashes from `output`, but it does not check that the folder exists.
-- `generateInternationalization` deletes `<output>/project` before it writes. Do not keep hand edits there.
+- `defineLang` removes trailing slashes from `output`, but it does not check that the folder exists.
+- `generateLang` deletes `<output>/project` before it writes. Do not keep hand edits there.
 - A locale in the messages that the package does not support is reported as a problem, not ignored.
 
 ## Testing tips

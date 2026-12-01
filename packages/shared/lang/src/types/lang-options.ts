@@ -22,8 +22,8 @@ export type LocalesMessages<TMessages extends Messages> = Record<
     Record<keyof NoInfer<TMessages>, string>
   >;
 
-/** Options of `defineInternationalization`. */
-export interface InternationalizationOptions<TMessages extends Messages> {
+/** Options of `defineLang`. */
+export interface LangOptions<TMessages extends Messages> {
   /** Folder, from the root of the app, where everything is generated (the project, the messages and the compiled code). Git-ignored. @example "./src/gen/i18n" */
   output: string;
   /**
@@ -31,12 +31,12 @@ export interface InternationalizationOptions<TMessages extends Messages> {
    * @defaultValue ["localStorage", "preferredLanguage", "baseLocale"]
    */
   strategy?: LocaleStrategy[];
-  /** The texts of every locale in `locales` of `@shared/internationalization`. A missing locale or key is a type error. */
+  /** The texts of every locale in `locales` of `@shared/lang`. A missing locale or key is a type error. */
   locales: LocalesMessages<TMessages>;
 }
 
 /** The configuration of an app, with the defaults filled in. */
-export interface InternationalizationConfig {
+export interface LangConfig {
   output: string;
   strategy: LocaleStrategy[];
   locales: Record<string, Messages>;

@@ -4,13 +4,13 @@ import { fileURLToPath } from "node:url";
 
 import { compile } from "@inlang/paraglide-js";
 
-import type { InternationalizationConfig } from "../types/internationalization-options";
+import type { LangConfig } from "../types/lang-options";
 import { createInlangSettings } from "../utils/create-inlang-settings";
 import { getParaglideOptions } from "../utils/get-paraglide-options";
 import { findMessageProblems } from "./find-message-problems";
 
-/** Options of {@link generateInternationalization}. */
-export interface GenerateInternationalizationOptions {
+/** Options of {@link generateLang}. */
+export interface GenerateLangOptions {
   /**
    * Folder `output` is relative to: the root of the app.
    * @defaultValue process.cwd()
@@ -19,18 +19,18 @@ export interface GenerateInternationalizationOptions {
 }
 
 /**
- * Generates the internationalization of an app inside its `output` folder: the messages (one JSON per locale), the inlang
+ * Generates the languages of an app inside its `output` folder: the messages (one JSON per locale), the inlang
  * project built from the shared locales, and the compiled Paraglide code. Everything there is rewritten each time.
  *
  * The message plugin is the one pinned by this package, so the build never loads code from the network.
  *
- * @param config - What `defineInternationalization` returned.
- * @param options - See {@link GenerateInternationalizationOptions}.
+ * @param config - What `defineLang` returned.
+ * @param options - See {@link GenerateLangOptions}.
  * @throws When the app does not implement every supported locale, before anything is written.
  */
-export async function generateInternationalization(
-  config: InternationalizationConfig,
-  { cwd = process.cwd() }: GenerateInternationalizationOptions = {},
+export async function generateLang(
+  config: LangConfig,
+  { cwd = process.cwd() }: GenerateLangOptions = {},
 ) {
   const problems = findMessageProblems({ locales: config.locales });
 

@@ -94,7 +94,7 @@
       },
       "devDependencies": {
         "@inlang/paraglide-js": "catalog:",
-        "@shared/internationalization": "workspace:*",
+        "@shared/lang": "workspace:*",
         "@types/bun": "catalog:",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
@@ -153,8 +153,8 @@
         "typescript": "catalog:",
       },
     },
-    "packages/shared/internationalization": {
-      "name": "@shared/internationalization",
+    "packages/shared/lang": {
+      "name": "@shared/lang",
       "dependencies": {
         "@inlang/paraglide-js": "catalog:",
       },
@@ -1264,7 +1264,7 @@
 
     "@shared/env": ["@shared/env@workspace:packages/shared/env"],
 
-    "@shared/internationalization": ["@shared/internationalization@workspace:packages/shared/internationalization"],
+    "@shared/lang": ["@shared/lang@workspace:packages/shared/lang"],
 
     "@shared/routes": ["@shared/routes@workspace:packages/shared/routes"],
 

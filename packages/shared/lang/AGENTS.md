@@ -1,9 +1,9 @@
-# @shared/internationalization — AI Instructions
+# @shared/lang — AI Instructions
 
 ## What it is
 
 The languages every app of the repo supports, defined once, and the tool that turns an app's texts into typed code. It holds
-**no texts**: each app writes its own, as a TypeScript object, in its own `modules/internationalization`.
+**no texts**: each app writes its own, as a TypeScript object, in its own `modules/lang`.
 
 ## Main technologies
 
@@ -12,7 +12,7 @@ The languages every app of the repo supports, defined once, and the tool that tu
 
 ## Useful scripts
 
-Run from `packages/shared/internationalization`: `bun run test` and `bun run lint`.
+Run from `packages/shared/lang`: `bun run test` and `bun run lint`.
 
 ## Contributor rules
 

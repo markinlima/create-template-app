@@ -1,4 +1,4 @@
-// EXAMPLE: the texts of one area. Add a file per area (`auth.ts`, `landing.ts`...) and join it in `internationalization.ts`.
+// EXAMPLE: the texts of one area. Add a file per area (`auth.ts`, `landing.ts`...) and join it in `lang.ts`.
 export const settingsMessages = {
 	"pt-BR": {
 		settings_title: "Configurações",

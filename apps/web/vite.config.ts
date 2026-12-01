@@ -10,7 +10,7 @@ import { defineConfig, loadEnv } from "vite";
 import { analyzer } from "vite-bundle-analyzer";
 
 import { buildEnvSchema, serverEnvSchema } from "@shared/env/web";
-import { getParaglideOptions } from "@shared/internationalization";
+import { getParaglideOptions } from "@shared/lang";
 import { adblockBait } from "@web/detect-adblock/vite";
 import { seoPrerender } from "@web/seo/vite";
 import { webServer } from "@web/server/vite";
@@ -20,7 +20,7 @@ import { seo } from "./src/lib/seo/seo.ts";
 import { setupPwa } from "./src/lib/vite/setup-pwa.ts";
 import { setupSentrySourcemap } from "./src/lib/vite/setup-sentry-sourcemap.ts";
 import { shouldRemoveDevtools } from "./src/lib/vite/should-remove-devtools.ts";
-import { internationalization } from "./src/modules/internationalization/internationalization.ts";
+import { lang } from "./src/modules/lang/lang.ts";
 
 const OUT_DIR = "dist";
 const CLIENT_OUT_DIR = path.join(OUT_DIR, "client");
@@ -53,7 +53,7 @@ export default defineConfig(({ command, mode }) => {
 			quoteStyle: "double",
 			target: "react",
 		}),
-		paraglideVitePlugin(getParaglideOptions(internationalization)),
+		paraglideVitePlugin(getParaglideOptions(lang)),
 		tailwindcss(),
 		viteReact(),
 		babel({ presets: [reactCompilerPreset()] }),

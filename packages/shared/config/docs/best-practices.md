@@ -3,7 +3,7 @@
 ## Recipes from the workspaces
 
 - The four `@shared/*` packages that have a TypeScript project extend the base preset and add only `types`:
-  `@shared/authorization`, `@shared/env`, `@shared/internationalization` and `@shared/utils`. Follow the same shape in a new package.
+  `@shared/authorization`, `@shared/env`, `@shared/lang` and `@shared/utils`. Follow the same shape in a new package.
 - The `types` entry is the one option every extending workspace sets in practice, for the Bun types (`["@types/bun"]`).
 - The backend database package (`@backend/db`) and the backend app define their own options instead of extending the base.
   Do not treat them as a model of the base preset.

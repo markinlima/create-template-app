@@ -1,4 +1,4 @@
-# Usage of `@shared/internationalization`
+# Usage of `@shared/lang`
 
 ## Install
 
@@ -6,26 +6,26 @@ An app that uses it declares both packages, the shared one and the compiler used
 
 ```json
 "dependencies": {
-  "@shared/internationalization": "workspace:*",
+  "@shared/lang": "workspace:*",
   "@inlang/paraglide-js": "catalog:"
 }
 ```
 
 ## Exports
 
-| Import path                         | What it provides                                                                                                                                                                                                                            |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@shared/internationalization`      | `baseLocale`, `locales`, `Locale`, `defineInternationalization`, `getParaglideOptions`, `createInlangSettings`, and the types `InternationalizationOptions`, `InternationalizationConfig`, `LocalesMessages`, `Messages`, `LocaleStrategy`. |
-| `@shared/internationalization/node` | `generateInternationalization`, `findMessageProblems`. For scripts and tests only; they write files and use the compiler.                                                                                                                   |
+| Import path         | What it provides                                                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@shared/lang`      | `baseLocale`, `locales`, `Locale`, `defineLang`, `getParaglideOptions`, `createInlangSettings`, and the types `LangOptions`, `LangConfig`, `LocalesMessages`, `Messages`, `LocaleStrategy`. |
+| `@shared/lang/node` | `generateLang`, `findMessageProblems`. For scripts and tests only; they write files and use the compiler.                                                                                   |
 
 ## Describe the app
 
-Call `defineInternationalization` in one file of the app and export the result:
+Call `defineLang` in one file of the app and export the result:
 
 ```ts
-import { defineInternationalization } from "@shared/internationalization";
+import { defineLang } from "@shared/lang";
 
-export const internationalization = defineInternationalization({
+export const lang = defineLang({
   output: "./src/gen/i18n",
   locales: {
     "pt-BR": { title: "Oi" },
@@ -49,14 +49,14 @@ locales: {
 
 ## Generate
 
-Run `generateInternationalization` from a script, before the type-check and the build:
+Run `generateLang` from a script, before the type-check and the build:
 
 ```ts
-import { generateInternationalization } from "@shared/internationalization/node";
+import { generateLang } from "@shared/lang/node";
 
-import { internationalization } from "../src/modules/internationalization/internationalization";
+import { lang } from "../src/modules/lang/lang";
 
-await generateInternationalization(internationalization);
+await generateLang(lang);
 ```
 
 - It checks the texts first (`findMessageProblems`) and throws, before writing anything, when a problem is found.
@@ -72,11 +72,11 @@ Pass the options of the plugin from `getParaglideOptions`:
 
 ```ts
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
-import { getParaglideOptions } from "@shared/internationalization";
+import { getParaglideOptions } from "@shared/lang";
 
-import { internationalization } from "./src/modules/internationalization/internationalization";
+import { lang } from "./src/modules/lang/lang";
 
-paraglideVitePlugin(getParaglideOptions(internationalization));
+paraglideVitePlugin(getParaglideOptions(lang));
 ```
 
 `getParaglideOptions` returns the project file, the output folder, the strategy and `emitTsDeclarations: true`.
