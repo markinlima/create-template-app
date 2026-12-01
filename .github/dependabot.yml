@@ -1,12 +1,15 @@
 version: 2
 
+# ? Dependabot opens security updates on its own, outside these schedules, once the repo has
+# ? "Dependabot alerts" and "Dependabot security updates" enabled (repo settings, not this file).
+# ? Version updates follow the schedules below. Every PR targets dev (branch-workflow.md).
+
 updates:
   # ? Keeps the SHA-pinned actions (and their "# vX.Y.Z" comments) up to date in the workflows and composite actions.
   - package-ecosystem: github-actions
     directories:
       - "/"
       - "/.github/actions/*"
-    # ? branch-workflow.md: every change reaches the trunks through dev.
     target-branch: dev
     schedule:
       interval: weekly
@@ -15,6 +18,63 @@ updates:
       github-actions:
         patterns:
           - "*"
+    commit-message:
+      prefix: build
+      include: scope
+
+  # ? One root lockfile covers the workspaces (apps/*, packages/*/*) and the catalog of the root package.json.
+  # ? .github/scripts is not a workspace, so it has its own entry.
+  - package-ecosystem: bun
+    directories:
+      - "/"
+      - "/.github/scripts"
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      bun-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: build
+      include: scope
+
+  # ? Base images of the Dockerfiles (oven/bun, and the runtime images of the apps).
+  # ? The image tags of the docker-compose files are not covered by this entry.
+  - package-ecosystem: docker
+    directories:
+      - "/apps/web"
+      - "/apps/backend"
+      - "/.devcontainer"
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      docker-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: build
+      include: scope
+
+  # ? The features of .devcontainer/devcontainer.json (claude-code, common-utils, node, ...).
+  - package-ecosystem: devcontainers
+    directories:
+      - "/.devcontainer"
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      devcontainers-minor-and-patch:
+        update-types:
+          - minor
+          - patch
     commit-message:
       prefix: build
       include: scope

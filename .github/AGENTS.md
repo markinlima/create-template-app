@@ -12,7 +12,7 @@ workflows/            on-push and on-pull-request (CI), release (by tag), reuse-
 actions/setup/        composite action: installs Bun (the version of the root package.json) and, optionally, the dependencies
 scripts/              the Bun scripts the workflows run — see scripts/AGENTS.md
 (no release file: the release ids live in the root projects.json, next to each project)
-dependabot.yml        keeps the SHA-pinned actions up to date
+dependabot.yml        version updates for github-actions, bun (root and .github/scripts), docker (apps and .devcontainer) and devcontainers
 ```
 
 ## Conventions
