@@ -3,13 +3,12 @@
 ## What it is
 
 Detects, in the browser, whether an ad blocker is on. A page cannot ask the browser, so `detectAdblock()` looks for the effects
-of a blocker and answers `true` as soon as one of them shows. It only detects: what to do with the answer (the dialog that asks
-the visitor to turn it off) belongs to the app.
+of a blocker and answers `true` as soon as one of them shows. It only detects: what to do with the answer belongs to the app.
 
 ## Entries
 
-- `@web/detect-adblock` — `detectAdblock()` and its types. Browser only; the browser bundles it.
-- `@web/detect-adblock/vite` — `adblockBait()`, the Vite plugin that makes the bait script available.
+- `@web/detect-adblock` — `detectAdblock()` and its types. Browser only.
+- `@web/detect-adblock/vite` — `adblockBait()`, the Vite plugin that serves the bait script.
 
 ## Main technologies
 
@@ -27,31 +26,22 @@ Run from `packages/web/detect-adblock`:
 - `bun run lint:fix` — Biome check with auto-fix
 - `bun run ts:check` — TypeScript type-check only
 
-## Folders
+## Rules for changing this lib
 
-All under `src/`, laid out by [the web lib structure rule](../../../.agents/rules/web/libraries/web-lib-structure.md): the root is the main entry
-(`index.ts`, the `detectAdblock` file, `constants/`, `types/`, `utils/`) and `vite/` is the `vite` entry, a mini `src` of its own.
-
-## Don'ts
-
-- Don't import `vite` from the main entry: the browser bundles it.
-
-## Conventions
-
-- `detectAdblock(options?)` runs its probes in parallel and resolves `true` with the first one that finds a blocker, or `false` when
-  all of them are done and none did. A probe never rejects. Every probe only counts an error or a hidden element as "blocked"; a slow
-  answer counts as "not blocked" (`timeoutMs`).
-- The probes, each in its own file: a bait element with the class names of an ad that cosmetic filters hide; a bait script of the app
-  (`ownBaitUrl`); a well-known ad script (`thirdPartyBaitUrl`); and the real requests the app passes in `requests`.
-- **Blockers match by resource type, address and query string.** A `fetch` can pass where a `<script>` of the same path is cut, and
-  an endpoint can be cut only with the query string the real code sends. So a request probe must be the same request the real code
-  makes (same method and query), and a script probe uses `<script>`, never `fetch`.
-- **The bait file comes from the Vite plugin.** `ownBaitUrl` defaults to `/ads/ads.js`, a path named like an ad on purpose. A missing
-  file also fires the script's `error` event, which would count as a blocker, so the app must serve one. `adblockBait()` from
-  `@web/detect-adblock/vite` does it: it writes the file into the client build and answers the same address in `vite dev`. If the app
-  changes `ownBaitUrl`, it passes the same address as `path` to the plugin. Pass `ownBaitUrl: null` to skip the script probe.
+- **Don't import `vite` from the main entry**: the browser bundles it.
+- **Blockers match by resource type, address and query string.** A request probe must be the same request the real code makes (same
+  method and query), and a script probe uses `<script>`, never `fetch`.
+- **The bait file must exist.** A missing file fires the script's `error` event, which counts as a blocker. The app registers `adblockBait()`
+  and keeps its `ownBaitUrl` equal to the plugin's `path`.
+- Every probe resolves, never rejects. An error or a hidden element counts as "blocked"; a slow answer counts as "not blocked".
 - The lib doesn't know Umami or Sentry: the app builds the `requests` from its own envs.
-- Function parameters follow the repo rule: one value directly, an input plus an `options` object.
+- Function parameters follow [the code standards](../../../.agents/rules/typescript/code-standards.md).
+
+## Docs
+
+- [docs/overview.md](docs/overview.md) — the problem the lib solves, what it does not do, where it sits and its vocabulary.
+- [docs/usage.md](docs/usage.md) — install, the public API of both entries, and examples.
+- [docs/best-practices.md](docs/best-practices.md) — the Vite setup, recipes, recommended config, pitfalls, edge cases and testing tips.
 
 ## Memory
 

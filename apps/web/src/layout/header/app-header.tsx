@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 import { AppLogo } from "@/components/brand/app-logo";
 import { routes } from "@/core/routes";
+import { SignOutButton } from "@/modules/auth/components/sign-out-button";
 import { useActiveSession } from "@/modules/auth/hooks/use-active-session";
 
 export function AppHeader() {
@@ -20,6 +21,7 @@ export function AppHeader() {
 					Configurações
 				</Link>
 				<span className="text-muted-foreground text-sm">Olá, {user.name}</span>
+				<SignOutButton />
 			</div>
 		</header>
 	);

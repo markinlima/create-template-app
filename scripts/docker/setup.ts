@@ -16,7 +16,6 @@ import { stopEverything } from "./utils/terminal/stop-everything";
  * profiles. Run with `bun run script:setup-project`.
  */
 async function setup() {
-  console.clear();
   p.intro("🛠️  Ambiente de Desenvolvimento");
 
   const selected = await p.multiselect<string>({

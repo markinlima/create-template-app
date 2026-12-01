@@ -30,6 +30,8 @@
 		"@elysiajs/cors": "^1.4.1",
 		"@elysiajs/openapi": "^1.4.14",
 		"@sentry/elysia": "^10.75.3",
+		"@casl/ability": "catalog:",
+		"@shared/authorization": "workspace:*",
 		"@shared/env": "workspace:*",
 		"@shared/routes": "workspace:*",
 		"better-auth": "^1.6.11",

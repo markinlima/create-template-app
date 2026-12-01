@@ -26,9 +26,9 @@ Scope any of them with `turbo run <task> --filter=<package>`.
 ```
 apps/web            # React SPA (TanStack Router) served by Nitro — see apps/web/AGENTS.md
 apps/backend        # REST API (Elysia, Drizzle, Better Auth) — see apps/backend/AGENTS.md
-packages/web/*      # web libs: alert, analytics, detect-adblock, form, infinite-list, seo, server, shared, theme, toast, ui, update
+packages/web/*      # web libs: alert, analytics, authorization, detect-adblock, form, infinite-list, seo, server, shared, theme, toast, ui, update
 packages/backend/*  # backend libs: db (Drizzle schema, client, migrations)
-packages/shared/*   # routes (API contracts, OpenAPI models), config (tsconfig base), utils, env, authorization
+packages/shared/*   # routes (API contracts, OpenAPI models), config (tsconfig base), utils, env, authorization, internationalization (the supported locales and the checks apps run on their messages)
 docker-compose*.yml # the project environment: the services and the compose of each app, run by profiles (see docs/docker.md)
 projects.json       # the projects (apps and workers): id, name, description, folder and release ids (see docs/docker.md)
 scripts/            # setup-project (starts the Docker environment), clear, and qa-chrome (Chrome with remote debugging for the chrome-devtools MCP, run on the host)
@@ -42,6 +42,7 @@ scripts/            # setup-project (starts the Docker environment), clear, and 
 - **Templates are copied, not published.** Keep them self-contained: a template may depend only on `packages/*` and on npm. No template imports another template.
 - **One web template: `apps/web`.** A client-only SPA: the browser renders every page, and a Nitro server (Bun preset) serves the build.
 - **Placeholders are marked with `FIXME`** and must stay obviously fake: no product names, texts or assets from real projects.
+- **Working examples are marked with `EXAMPLE:`** (and an `example-*` folder or file name when possible): demo code that shows the right pattern and is meant to be adapted or removed. `grep -rn "EXAMPLE:"` lists them. Before copying anything, read [docs/using-the-template.md](docs/using-the-template.md).
 - Libs in `packages/web` are generic: no API client, routes, env or product code. See each lib's `AGENTS.md`.
 - Rules live in `.agents/rules/` (`ai/`, `backend/`, `doc/`, `git/`, `global/`, `typescript/`, `react/`, `web/`). `CLAUDE.md` files contain exactly `@AGENTS.md` and are never edited.
 - Status line: the `statusline` skill installs `.agents/scripts/statusline.sh`.
@@ -50,5 +51,6 @@ scripts/            # setup-project (starts the Docker environment), clear, and 
 
 ## Docs
 
+- [docs/using-the-template.md](docs/using-the-template.md) — what to keep, adapt or remove when copying the template, and the patterns that are mandatory (auth, permissions).
 - [docs/docker.md](docs/docker.md) — the three Docker environments (dev container, project, tests), their profiles and scripts.
 - [docs/token-economy.md](docs/token-economy.md) — how to spend fewer Claude Code tokens: what was measured, auto-compact, `/clear` vs `/compact`, subagents, and when to re-evaluate (`docs/token-economy-usage.py` re-measures).

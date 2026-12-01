@@ -1,4 +1,5 @@
 import type { HookOptionsFactories } from "./types";
+import { userHookOptions } from "./user/user-hook-options";
 
 /**
  * Every custom hook option of the app, one file per domain. To customize a generated hook,
@@ -6,4 +7,4 @@ import type { HookOptionsFactories } from "./types";
  *
  *   export const customHookOptions: HookOptionsFactories = { ...userHookOptions };
  */
-export const customHookOptions: HookOptionsFactories = {};
+export const customHookOptions: HookOptionsFactories = { ...userHookOptions };

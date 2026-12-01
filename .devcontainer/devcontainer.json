@@ -51,12 +51,12 @@
     "onAutoForward": "notify"
   },
   "features": {
-    "ghcr.io/devcontainers/features/common-utils:2.7.1": {
+    "ghcr.io/devcontainers/features/common-utils:2.7.2": {
       "upgradePackages": false,
       "username": "vscode",
       "configureZshAsDefaultShell": true
     },
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.1": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.3": {
       "moby": false
     },
     // ? Mobile only (Android build). Installs Java 17 automatically (dependsOn).
@@ -65,7 +65,7 @@
     //   "buildToolsVersion": "36.0.0"
     // },
     "./features/bun": {
-      "version": "1.4.4",
+      "version": "1.4.5",
       "username": "vscode"
     },
     "./features/ffmpeg": {},
@@ -75,8 +75,6 @@
     "./features/phase": {
       "version": "2.3.2"
     },
-    // ? Run and lint the GitHub Actions workflows locally (act, actionlint, shellcheck)
-    "./features/github-actions-local": {},
     // ? Node.js: required by mobile projects and claude-code. Bun is the default runtime.
     "ghcr.io/devcontainers/features/node:2.1.2": {
       "version": "24"
@@ -85,7 +83,7 @@
   },
   // ? Bump containerVersion when dockerfile, compose or features change, so the IDE prompts a rebuild.
   "containerEnv": {
-    "containerVersion": "8"
+    "containerVersion": "9"
   },
   "customizations": {
     "vscode": {

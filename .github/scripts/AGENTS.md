@@ -12,7 +12,6 @@ constants/            values, one per file (images, Phase version, branches, fil
 types/                types shared by more than one file, one per file
 utils/<concern>/      functions, one per file, grouped by concern:
   github/             Actions: env, outputs, log groups, CiError and the entry wrapper main()
-  docker/             running a tool image on the files of the checkout
   scm/                the base commit every "what changed?" question compares against
   workspaces/         reads the workspaces without installing anything
   release/            tag parsing, release config, the release branch check

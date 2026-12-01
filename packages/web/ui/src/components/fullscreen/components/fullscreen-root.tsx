@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   FullscreenContext,
@@ -41,24 +41,27 @@ export function FullscreenProvider({
   /**
    * Altera o estado de abertura/fechamento.
    */
-  function handleChangeFullscreenState(newState: boolean) {
-    if (newState === isFullscreenOpen || isTransitioning) {
-      return null;
-    }
-    setIsTransitioning(newState ? "opening" : "closing");
-    if (onOpenChange) {
-      onOpenChange(newState);
-    } else {
-      setIsOpen(newState);
-    }
+  const handleChangeFullscreenState = useCallback(
+    (newState: boolean) => {
+      if (newState === isFullscreenOpen || isTransitioning) {
+        return null;
+      }
+      setIsTransitioning(newState ? "opening" : "closing");
+      if (onOpenChange) {
+        onOpenChange(newState);
+      } else {
+        setIsOpen(newState);
+      }
 
-    if (!newState) {
-      onClose?.();
-    }
-    setTimeout(() => {
-      setIsTransitioning(undefined);
-    }, delayCloseTime);
-  }
+      if (!newState) {
+        onClose?.();
+      }
+      setTimeout(() => {
+        setIsTransitioning(undefined);
+      }, delayCloseTime);
+    },
+    [isFullscreenOpen, isTransitioning, onOpenChange, onClose, delayCloseTime],
+  );
 
   function toggleFullscreen() {
     handleChangeFullscreenState(!isFullscreenOpen);

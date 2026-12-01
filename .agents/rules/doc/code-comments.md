@@ -40,13 +40,14 @@ Delete outdated comments you touch.
 Start the comment with an uppercase tag and a colon, so it is colored in both
 VS Code and Zed:
 
-| Tag      | Use                                              |
-| -------- | ------------------------------------------------ |
-| `NOTE:`  | a non-obvious fact, unit or reason               |
-| `WARN:`  | a trap: changing this breaks something elsewhere |
-| `HACK:`  | a workaround that should go away                 |
-| `TODO:`  | work still to do                                 |
-| `FIXME:` | something known to be wrong or a placeholder     |
+| Tag        | Use                                                                                                                              |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `NOTE:`    | a non-obvious fact, unit or reason                                                                                               |
+| `WARN:`    | a trap: changing this breaks something elsewhere                                                                                 |
+| `HACK:`    | a workaround that should go away                                                                                                 |
+| `TODO:`    | work still to do                                                                                                                 |
+| `FIXME:`   | something known to be wrong or a placeholder                                                                                     |
+| `EXAMPLE:` | working demo code to adapt or remove when the template is copied (see [using the template](../../../docs/using-the-template.md)) |
 
 ```ts
 const sessionTtl = 3 * 60 * 60 * 24; // NOTE: 3 days, in seconds

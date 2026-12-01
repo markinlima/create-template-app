@@ -3,16 +3,31 @@ import type { AbilityBuilder } from "@casl/ability";
 import type { AppAbility, DefineAbilityForProps } from "./abilities";
 
 /**
- * Adds the permissions of a user. Empty on purpose: the roles and their rules are defined per project.
+ * Adds the permissions of a user, by role.
+ *
+ * @remarks
+ * EXAMPLE: the `admin` and `user` rules below are a demo. Replace them with the
+ * project's own roles, after asking the user: permissions are business rules.
  *
  * @param props - The user the abilities are built for.
  * @param builder - The CASL builder that receives the `can` and `cannot` rules.
  */
 export function definePermissions(
   { user }: DefineAbilityForProps,
-  { can: _can, cannot: _cannot }: AbilityBuilder<AppAbility>,
+  { can }: AbilityBuilder<AppAbility>,
 ) {
   if (!user.emailVerified) {
     return;
+  }
+
+  if (user.role === "admin") {
+    can("manage", "all");
+    return;
+  }
+
+  if (user.role === "user") {
+    can("read", "ExamplePost");
+    can("create", "ExamplePost");
+    can(["update", "delete"], "ExamplePost", { authorId: user.id });
   }
 }

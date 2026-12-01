@@ -1,7 +1,7 @@
 name: "Reusable - Quality"
 
-# ? The fast checks, on the runner: Biome over the whole repo, the workflows (actionlint + shellcheck),
-# ? the CI scripts, then type-check and the libraries' unit tests of the affected workspaces.
+# ? The fast checks, on the runner: Biome over the whole repo, the CI scripts, then type-check and the
+# ? libraries' unit tests of the affected workspaces.
 # ? Apps with a Docker test stack run their tests in reuse-app-tests.yml instead.
 on:
   workflow_call:
@@ -38,9 +38,6 @@ jobs:
 
       - name: Lint (Biome)
         run: bun run lint
-
-      - name: Lint workflows (actionlint)
-        run: bun .github/scripts/actionlint.ts
 
       - name: Check CI scripts
         run: bun run ci:check

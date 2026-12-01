@@ -1,7 +1,7 @@
 import { VitePWA } from "vite-plugin-pwa";
 
 // ? A relative import: the Vite config loads this file before the `@` alias exists.
-import { APP_CONFIG } from "../../core/info";
+import { APP_CONFIG } from "../../core/info.ts";
 
 /**
  * The PWA plugin: the manifest and the service worker (what it caches and what it never does). Kept apart from `vite.config.ts`

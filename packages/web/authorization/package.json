@@ -1,0 +1,32 @@
+{
+  "name": "@web/authorization",
+  "type": "module",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "--- LINTING ---": "",
+    "ts:check": "bun check",
+    "lint": "bun run ts:check && biome check",
+    "lint:fix": "biome check --write",
+    "--- TESTING ---": "",
+    "test:unit": "bun test",
+    "test": "bun run test:unit"
+  },
+  "dependencies": {
+    "@casl/ability": "catalog:",
+    "@casl/react": "catalog:",
+    "@shared/authorization": "workspace:*",
+    "@shared/routes": "workspace:*",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

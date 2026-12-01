@@ -2,9 +2,16 @@
 
 ## What it is
 
-Framework-agnostic utilities, React hooks and small libs shared by the web
-app and the other web packages (formatters, random helpers, infinite-data
-cache helpers, toggle hooks, dayjs setup...).
+Framework-agnostic utilities, React hooks and small libs shared by the web app and the other web packages: formatters, random helpers,
+the `dayjs` setup, toggle hooks and the helpers for the infinite-data cache of the API.
+
+## Entries
+
+- `@web/shared/utils` — formatters, random helpers, `safer`, `sleep`, `detectPlatform`.
+- `@web/shared/hooks` — `useDisclosure`, `useToggle`, `useFullscreen`, `useElementSize`, `useIsMobile`.
+- `@web/shared/lib` — `dayjs` with the relative-time plugin and the `pt-br` locale.
+- `@web/shared/infinite-data` — helpers that patch the TanStack Query cache of the API. Its own entry, so apps without it do not take
+  Immer and TanStack Query.
 
 ## Main technologies
 
@@ -21,23 +28,22 @@ Run from `packages/web/shared`:
 - `bun run lint:fix` — Biome check with auto-fix
 - `bun run ts:check` — TypeScript type-check only
 
-## Conventions
+## Rules for changing this lib
 
-- Four entries, each with its own `index.ts` that only exports: `@web/shared/utils`, `@web/shared/hooks`, `@web/shared/lib` (the
-  `dayjs` setup) and `@web/shared/infinite-data` (apart, so the apps that don't use it don't take Immer and TanStack Query). A
-  new file is exported from the `index.ts` of its entry. Folders follow
-  [the web lib structure](../../../.agents/rules/web/libraries/web-lib-structure.md): `utils/` (grouped by concern), `hooks/`, `lib/`,
-  `constants/` and `types/`; one function per file, with its test next to it.
-- `utils/infinite-data` works on the cache of the API of the project: it imports `OpenApiTag`, `PaginationType`, `DataShape` and
-  `CursorPaginationMeta` from `@shared/routes`, which defines them. Don't change those names here.
-- Only generic code lives here. If something needs the app (its API client,
-  toasts, routes, env), it stays in the app, or it receives that through
-  parameters.
-- No components and no styling: UI belongs to `@web/ui`.
-- Every util has a test next to it; hooks are covered when they hold logic
-  that can be tested without a browser.
-- Function parameters follow the repo rule: one value directly, an input
-  plus an `options` object, or a single `options` object.
+- **Only generic code lives here.** If something needs the app (its API client, toasts, routes, env), it stays in the app or receives it
+  through parameters.
+- **No components and no styling**: UI belongs to `@web/ui`.
+- **`utils/infinite-data` works on the API's cache types** from `@shared/routes` (`OpenApiTag`, `PaginationType`, `DataShape`,
+  `CursorPaginationMeta`). Don't rename those imports here.
+- **A new file is exported from the `index.ts` of its entry.** Every util has a test beside it.
+- Function parameters follow [the code standards](../../../.agents/rules/typescript/code-standards.md).
+- Structure: see [web-lib-structure](../../../.agents/rules/web/libraries/web-lib-structure.md).
+
+## Docs
+
+- [docs/overview.md](docs/overview.md) — what the lib is, what it does not do, where it sits, and its vocabulary.
+- [docs/usage.md](docs/usage.md) — install, the public API of each entry, and examples.
+- [docs/best-practices.md](docs/best-practices.md) — how the libs use it, recipes, pitfalls, edge cases and testing tips.
 
 ## Memory
 

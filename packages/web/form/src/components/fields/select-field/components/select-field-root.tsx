@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { cn } from "tailwind-variants";
 
 import { Select } from "@web/ui/select";
 
@@ -23,6 +24,8 @@ export interface SelectFieldProps {
   defaultValue?: string;
   /** Text shown while no option is selected. */
   placeholder?: string;
+  /** Classes added to the trigger, e.g. a larger text or a full width. They win over the defaults. */
+  className?: string;
 }
 
 /**
@@ -34,6 +37,7 @@ export function SelectFieldRoot({
   options,
   placeholder,
   defaultValue,
+  className,
 }: SelectFieldProps) {
   const field = useFieldContext<string | null>();
   const { id, invalidProps } = useFieldAria();
@@ -48,7 +52,11 @@ export function SelectFieldRoot({
       defaultValue={defaultValue}
       onValueChange={field.handleChange}
     >
-      <Select.trigger className="w-45 cursor-pointer" id={id} {...invalidProps}>
+      <Select.trigger
+        className={cn("w-45 cursor-pointer", className)}
+        id={id}
+        {...invalidProps}
+      >
         {!!value && ValueIcon && <ValueIcon />}
         <Select.value placeholder={placeholder} />
       </Select.trigger>

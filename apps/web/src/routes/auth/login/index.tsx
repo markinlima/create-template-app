@@ -9,7 +9,6 @@ export const Route = createFileRoute("/auth/login/")({
 	component: RouteComponent,
 });
 
-// FIXME: Placeholder page, an example of a route with search params and a form.
 function RouteComponent() {
 	const { redirect } = Route.useSearch();
 

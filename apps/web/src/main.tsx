@@ -4,6 +4,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
+import { getLocale } from "@/gen/i18n/paraglide/runtime";
 import { getQueryClient } from "@/lib/tanstack-query";
 import { createRouter } from "@/router";
 
@@ -17,6 +18,9 @@ const rootElement = document.getElementById("root");
 if (!rootElement) {
 	throw new Error("The #root element was not found in index.html");
 }
+
+// NOTE: index.html carries the base locale; the page is in the locale the user chose
+document.documentElement.lang = getLocale();
 
 createRoot(rootElement).render(
 	<StrictMode>

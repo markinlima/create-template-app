@@ -12,7 +12,6 @@ workflows/            on-push and on-pull-request (CI), release (by tag), reuse-
 actions/setup/        composite action: installs Bun (the version of the root package.json) and, optionally, the dependencies
 scripts/              the Bun scripts the workflows run — see scripts/AGENTS.md
 (no release file: the release ids live in the root projects.json, next to each project)
-act/                  event payload to run the workflows locally with act (`bun run ci:act`)
 dependabot.yml        keeps the SHA-pinned actions up to date
 ```
 
@@ -22,4 +21,4 @@ dependabot.yml        keeps the SHA-pinned actions up to date
 - The release ids in the root `projects.json` hold `REPLACE_ME` placeholders in the template. A release fails while one is left, on purpose.
 - CI reads `projects.json` at the root of the repo, so this folder depends on it: copy them together.
 - The workflows only call scripts by path (`bun .github/scripts/<entry>.ts`). A rename of a script means changing the workflow too.
-- Root scripts: `bun run ci:lint` (actionlint, native) and `bun run ci:check` (type-check and tests of `scripts/`).
+- Root scripts: `bun run ci:check` (type-check and tests of `scripts/`).
