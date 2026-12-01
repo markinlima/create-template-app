@@ -27,7 +27,7 @@ in the user's `~/.claude/`, never in the repo's `.agents/settings.json`.
 - **Cache:** countdown of the 1h cache only, the main conversation's cache. The
   5m cache used underneath is not shown. Uses `prompt_cache.expires_at` when
   `prompt_cache.ttl` is `1h`; otherwise the transcript's last assistant message
-  + 1h. Shows `m` above 10 min and `m:ss` below; `cache expired` when past.
+  plus 1h. Shows `m` above 10 min and `m:ss` below; `cache expired` when past.
 - Plain text only: emojis and icons are avoided because some terminals (Zed)
   don't render them. Not possible: the permission mode (not in the JSON), font
   size, hiding the built-in mode line.
