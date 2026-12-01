@@ -11,7 +11,7 @@ const config: ComposeConfig = {
       image: "app-web-test:latest",
       build: {
         context: "/repo",
-        dockerfile: "./apps/web/dockerfile",
+        dockerfile: "./apps/web/Dockerfile",
         target: "test",
         pull: true,
       },
@@ -19,7 +19,7 @@ const config: ComposeConfig = {
     "build-secret": {
       build: {
         context: "/repo",
-        dockerfile: "./apps/web/dockerfile",
+        dockerfile: "./apps/web/Dockerfile",
         target: "production",
         args: { MODE: "ci", FLAG: null },
         secrets: [{ source: "build-env" }],
@@ -48,7 +48,7 @@ describe("planImageBuilds", () => {
       "--tag",
       "app-web-test:latest",
       "--file",
-      "/repo/apps/web/dockerfile",
+      "/repo/apps/web/Dockerfile",
       "--target",
       "test",
       "--pull",

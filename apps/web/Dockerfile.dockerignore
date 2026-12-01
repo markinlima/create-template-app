@@ -4,8 +4,8 @@
 
 # ? Docker related files
 **/.dockerignore
-**/dockerfile
-**/dockerfile.dockerignore
+**/Dockerfile
+**/Dockerfile.dockerignore
 **/docker-compose*.yml
 
 # ? Artefacts (regenerated inside the build)

@@ -22,7 +22,7 @@
 		"test:e2e": "NODE_ENV=test bun test src/http/routes src/http/openapi.e2e.spec.ts",
 		"test:all": "bun run test:unit && bun run test:e2e",
 		"--- DOCKER ---": "",
-		"docker:build": "docker build -f ./dockerfile -t \"${TAG_NAME:-backend:latest}\" ../../",
+		"docker:build": "docker build -f ./Dockerfile -t \"${TAG_NAME:-backend:latest}\" ../../",
 		"docker:test": "bun ../../scripts/docker/test.ts backend"
 	},
 	"dependencies": {

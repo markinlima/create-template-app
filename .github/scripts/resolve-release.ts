@@ -28,8 +28,8 @@ if (import.meta.main) {
     if (!workspace) {
       throw new CiError(`No workspace is named '${release.app}'.`);
     }
-    if (!(await Bun.file(`${workspace.path}/dockerfile`).exists())) {
-      throw new CiError(`'${release.app}' has no dockerfile to release.`);
+    if (!(await Bun.file(`${workspace.path}/Dockerfile`).exists())) {
+      throw new CiError(`'${release.app}' has no Dockerfile to release.`);
     }
 
     const { dokployComposeId, phaseAppId } = resolveAppConfig({

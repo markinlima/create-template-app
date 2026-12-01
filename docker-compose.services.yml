@@ -91,7 +91,7 @@ services:
   openobserve:
     profiles:
       - monitoring
-    image: openobserve/openobserve:latest
+    image: openobserve/openobserve:v1.2.0
     expose:
       - 5080
     environment:

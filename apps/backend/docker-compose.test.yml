@@ -19,7 +19,7 @@ services:
     image: ${TEST_IMAGE_NAME:-backend-test:latest}
     build:
       context: ../../
-      dockerfile: ./apps/backend/dockerfile
+      dockerfile: ./apps/backend/Dockerfile
       target: test
       pull: true
     environment:

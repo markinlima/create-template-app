@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Claude Code status line: folder | branch | model + effort | context usage | 5h usage | 1h cache countdown.
+# Claude Code status line: folder | branch | model + effort | context usage | 5h and 7d usage | 1h cache countdown.
 # Every field is optional; missing data is simply omitted.
 input=$(cat)
 command -v jq >/dev/null 2>&1 || { printf 'statusline: jq missing'; exit 0; }
 
-IFS='|' read -r cwd proj model effort tokens size tpath cache_exp cache_ttl five_pct < <(
+IFS='|' read -r cwd proj model effort tokens size tpath cache_exp cache_ttl five_pct seven_pct < <(
   printf '%s' "$input" | jq -r '[
     (.workspace.current_dir // .cwd // ""),
     (.workspace.project_dir // ""),
@@ -15,7 +15,8 @@ IFS='|' read -r cwd proj model effort tokens size tpath cache_exp cache_ttl five
     (.transcript_path // ""),
     (.prompt_cache.expires_at // "" | tostring),
     (.prompt_cache.ttl // ""),
-    ((.rate_limits.five_hour.used_percentage // "") | if type == "number" then round | tostring else "" end)
+    ((.rate_limits.five_hour.used_percentage // "") | if type == "number" then round | tostring else "" end),
+    ((.rate_limits.seven_day.used_percentage // "") | if type == "number" then round | tostring else "" end)
   ] | join("|")' 2>/dev/null
 )
 [ -z "$cwd" ] && cwd=$PWD
@@ -77,10 +78,15 @@ if [[ "$tokens" =~ ^[0-9]+$ && "$limit" =~ ^[0-9]+$ && "$limit" -gt 0 ]]; then
   out+="${SEP}${G4}$(fmt "$tokens") / $(fmt "$limit")${Z}"
 fi
 
-# 5h usage: subscription limit, absent when the input has no rate_limits
+# Subscription limits: 5h and 7-day usage, each one omitted when the input has no value for it
+limits=""
 if [[ "$five_pct" =~ ^[0-9]+$ ]]; then
-  out+="${SEP}${G6}5h ${five_pct}%${Z}"
+  limits="${G6}5h ${five_pct}%${Z}"
 fi
+if [[ "$seven_pct" =~ ^[0-9]+$ ]]; then
+  limits+="${limits:+ ${D}·${Z} }${G6}7d ${seven_pct}%${Z}"
+fi
+[ -n "$limits" ] && out+="${SEP}${limits}"
 
 # 1h prompt cache countdown (the main conversation cache). The 5m cache is
 # used underneath and is not shown, so expires_at counts only when it is 1h;

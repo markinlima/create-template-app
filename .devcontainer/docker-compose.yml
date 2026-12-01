@@ -9,7 +9,7 @@ services:
     privileged: true
     build:
       context: ../
-      dockerfile: .devcontainer/dockerfile
+      dockerfile: .devcontainer/Dockerfile
       pull: true
     volumes:
       # ? Mount the entire project to allow for live code changes
