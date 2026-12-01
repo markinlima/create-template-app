@@ -1,3 +1,4 @@
+// biome-ignore-all lint/suspicious/noTemplateCurlyInString: this util reads and writes `${param}` placeholders of generated code
 const urlTemplate = /(url: `)([^`]*)(`)/g;
 const plainParam = /\$\{(\w+)\}/g;
 

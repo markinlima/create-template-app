@@ -1,3 +1,4 @@
+// biome-ignore-all lint/suspicious/noTemplateCurlyInString: this util reads and writes `${param}` placeholders of generated code
 import { describe, expect, it } from "bun:test";
 
 import { encodeUrlParams } from "./encode-url-params";
