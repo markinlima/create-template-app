@@ -65,7 +65,7 @@
     //   "buildToolsVersion": "36.0.0"
     // },
     "./features/bun": {
-      "version": "1.4.4",
+      "version": "1.4.5",
       "username": "vscode"
     },
     "./features/ffmpeg": {},
