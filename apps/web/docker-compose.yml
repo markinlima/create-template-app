@@ -16,7 +16,7 @@ services:
       - web
     build:
       context: ../../
-      dockerfile: ./apps/web/dockerfile
+      dockerfile: ./apps/web/Dockerfile
       target: production
       pull: true
       secrets:

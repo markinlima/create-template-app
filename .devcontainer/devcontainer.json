@@ -81,9 +81,9 @@
     },
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
-  // ? Bump containerVersion when dockerfile, compose or features change, so the IDE prompts a rebuild.
+  // ? Bump containerVersion when Dockerfile, compose or features change, so the IDE prompts a rebuild.
   "containerEnv": {
-    "containerVersion": "9"
+    "containerVersion": "10"
   },
   "customizations": {
     "vscode": {

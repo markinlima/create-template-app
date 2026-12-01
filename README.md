@@ -46,7 +46,7 @@ Run `build:prepare` before `ts:check`/`test` on a fresh clone: the generated fil
 
 1. Copy `apps/web` to `apps/<name>` (or wherever it should live) in the target monorepo.
 2. Copy the `packages/` you need and the root files (`package.json` workspaces + `catalog`, `biome.jsonc`, `bunfig.toml`, `turbo.json`, `tsconfig.json`) if the target monorepo doesn't have them yet.
-3. Rename the package (`name` in `package.json`, `turbo prune <name>` in the `dockerfile`, the image tag in `docker:build`) and fix the `@source` paths in `src/styles/global.css` and the `docker` paths to the new depth.
+3. Rename the package (`name` in `package.json`, `turbo prune <name>` in the `Dockerfile`, the image tag in `docker:build`) and fix the `@source` paths in `src/styles/global.css` and the `docker` paths to the new depth.
 4. Search for `FIXME` and replace the placeholders: `src/core/info.ts`, `src/core/routes.ts`, the pages in `src/routes`, the session in `src/modules/auth/utils/get-session.ts`, the logo, `public/`, `openapi.json` (`bun run script:generate-openapi`).
 
 ## Root scripts

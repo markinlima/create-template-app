@@ -18,7 +18,7 @@ services:
     image: ${TEST_IMAGE_NAME:-web-test:latest}
     build:
       context: ../../
-      dockerfile: ./apps/web/dockerfile
+      dockerfile: ./apps/web/Dockerfile
       target: test
       pull: true
     environment:

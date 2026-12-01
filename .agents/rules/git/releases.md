@@ -38,7 +38,7 @@ Look at how releases are really made, in this order, and stop when it is clear:
    `gh release list --limit 10`. The real tags show the format the pipeline
    actually accepts. Compare them with what the workflows say; report any drift.
 4. **Where the version lives**: `package.json` `version`, `Cargo.toml`,
-   `pyproject.toml`, a `VERSION` file, image tags in the dockerfile or compose.
+   `pyproject.toml`, a `VERSION` file, image tags in the Dockerfile or compose.
 5. **Project-specific docs**: `docs/ci.md`, `README`, `AGENTS.md`.
 
 If there are no workflows, tags or tooling, record that: "no release process

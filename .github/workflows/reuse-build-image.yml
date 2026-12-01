@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       path:
-        description: "App folder, holding its dockerfile (e.g. apps/web)"
+        description: "App folder, holding its Dockerfile (e.g. apps/web)"
         required: true
         type: string
       ref:
@@ -80,7 +80,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          file: ${{ inputs.path }}/dockerfile
+          file: ${{ inputs.path }}/Dockerfile
           target: production
           pull: true
           push: true

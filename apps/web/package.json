@@ -32,7 +32,7 @@
 		"tool:react-dev-tool": "bunx react-devtools",
 		"script:optimize-images": "bun ./scripts/optimize-images.ts && bun type:generate-images-type",
 		"--- DOCKER ---": "",
-		"docker:build": "docker build -f ./dockerfile ${BUILD_ENV_FILE:+--secret id=build-env,src=$BUILD_ENV_FILE} -t \"${TAG_NAME:-web:latest}\" ../../",
+		"docker:build": "docker build -f ./Dockerfile ${BUILD_ENV_FILE:+--secret id=build-env,src=$BUILD_ENV_FILE} -t \"${TAG_NAME:-web:latest}\" ../../",
 		"docker:test": "bun ../../scripts/docker/test.ts web"
 	},
 	"dependencies": {

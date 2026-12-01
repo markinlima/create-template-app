@@ -12,7 +12,7 @@ services:
       - backend
     build:
       context: ../../
-      dockerfile: ./apps/backend/dockerfile
+      dockerfile: ./apps/backend/Dockerfile
       target: production
       pull: true
     networks:

@@ -8,7 +8,7 @@ Three environments, all driven by Docker Compose profiles. Every command runs fr
 
 ## 2. The project environment (production-like, local)
 
-The root `docker-compose.yml` includes the services and the compose of every app. Each app has its own `docker-compose.yml` (a `build` of the `production` stage of its `dockerfile`, under a profile named for the app), and the services are in `docker-compose.services.yml`.
+The root `docker-compose.yml` includes the services and the compose of every app. Each app has its own `docker-compose.yml` (a `build` of the `production` stage of its `Dockerfile`, under a profile named for the app), and the services are in `docker-compose.services.yml`.
 
 ```bash
 bun run script:setup-project   # pick what to start: Backend, Web, Monitoring
@@ -24,7 +24,7 @@ The script creates `development-net`, stops what was running, and runs `docker c
 
 ## 3. The test environment
 
-Tests run in Docker so each app brings its own system dependencies. Every app with tests has a `docker-compose.test.yml` that includes the services and runs one `tests-runner` (the `test` stage of its `dockerfile`) in a **network and stack of its own**, apart from the dev stack: on the shared network it would meet the services of the dev stack, which have the same names.
+Tests run in Docker so each app brings its own system dependencies. Every app with tests has a `docker-compose.test.yml` that includes the services and runs one `tests-runner` (the `test` stage of its `Dockerfile`) in a **network and stack of its own**, apart from the dev stack: on the shared network it would meet the services of the dev stack, which have the same names.
 
 ```bash
 bun run script:test-project                         # pick the app (or all) from a menu

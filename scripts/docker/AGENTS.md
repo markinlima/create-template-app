@@ -49,7 +49,7 @@ Every app and worker listed in `projects.json` follows this. The scripts rely on
 
 ### 2. Running it (`docker-compose.yml` in the project folder)
 
-- A service with the profile `<id>`, built from the `production` stage of the project's `dockerfile` with `context: ../../` (the repo root, because the build needs the workspaces).
+- A service with the profile `<id>`, built from the `production` stage of the project's `Dockerfile` with `context: ../../` (the repo root, because the build needs the workspaces).
 - Its env comes from `.env` (copied from `.env.example`), never from a file committed with real values.
 - Every service it needs (database, cache, queue) is defined once in `docker-compose.services.yml` with the profile `<id>` and `services`, not copied into the project.
 
@@ -59,11 +59,11 @@ A project with this file shows in the test menu. The file must:
 
 - be named `docker-compose.test.yml` and have `name: <id>-test`;
 - `include` `../../docker-compose.services.yml`, so the services come with the profile `<id>-test`;
-- declare a `tests-runner` service with the profile `<id>-test`, built from the `test` stage of the dockerfile, with `env_file: .env.test`;
+- declare a `tests-runner` service with the profile `<id>-test`, built from the `test` stage of the Dockerfile, with `env_file: .env.test`;
 - set `depends_on` the services it needs with `condition: service_healthy`, so the runner starts after they are ready;
 - use the `development-net` network with `name: ${DEV_NET:-development-net}` and `external: ${DEV_NET_EXTERNAL:-true}`, because the test stack needs its own network.
 
-The `test` stage of the dockerfile:
+The `test` stage of the Dockerfile:
 
 - sets `ENV TEST_TARGET="test:all"` as the default;
 - runs the migrations first when the project has a database, then `bun run "$TEST_TARGET"` as `CMD`, so the same stage runs any script of the app.
