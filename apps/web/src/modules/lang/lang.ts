@@ -5,6 +5,7 @@ import { commonMessages } from "./messages/common.ts";
 import { landingMessages } from "./messages/landing.ts";
 import { languagesMessages } from "./messages/languages.ts";
 import { legalMessages } from "./messages/legal.ts";
+import { privacyMessages } from "./messages/privacy.ts";
 import { settingsMessages } from "./messages/settings.ts";
 import { statusMessages } from "./messages/status.ts";
 
@@ -17,6 +18,7 @@ export const lang = defineLang({
 			...landingMessages["pt-BR"],
 			...languagesMessages["pt-BR"],
 			...legalMessages["pt-BR"],
+			...privacyMessages["pt-BR"],
 			...settingsMessages["pt-BR"],
 			...statusMessages["pt-BR"],
 		},
@@ -26,6 +28,7 @@ export const lang = defineLang({
 			...landingMessages.en,
 			...languagesMessages.en,
 			...legalMessages.en,
+			...privacyMessages.en,
 			...settingsMessages.en,
 			...statusMessages.en,
 		},

@@ -17,6 +17,7 @@ const session = {
 	},
 	session: { id: "s1", expiresAt: "2030-01-01T00:00:00.000Z" },
 	legal: { accepted: true, enforced: false, pending: [], upcoming: [] },
+	privacy: null,
 };
 
 describe("markEmailVerified", () => {

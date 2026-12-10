@@ -29,6 +29,7 @@
 	},
 	"dependencies": {
 		"@backend/db": "workspace:*",
+		"@elysia/cron": "^1.4.2",
 		"@elysiajs/cors": "^1.4.1",
 		"@elysiajs/openapi": "^1.4.14",
 		"@sentry/elysia": "^10.75.3",

@@ -4,6 +4,7 @@ import {
   legalDocumentModel,
   legalDocumentSummaryModel,
   legalStatusModel,
+  privacyConsentModel,
   sessionModel,
   userModel,
 } from "../models";
@@ -19,6 +20,7 @@ const models = {
   LegalDocumentModel: legalDocumentModel,
   LegalDocumentSummaryModel: legalDocumentSummaryModel,
   LegalStatusModel: legalStatusModel,
+  PrivacyConsentModel: privacyConsentModel,
   SessionModel: sessionModel,
   UserModel: userModel,
 };

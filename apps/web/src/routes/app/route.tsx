@@ -10,6 +10,7 @@ import { AppHeader } from "@/layout/header/app-header";
 import { useActiveSession } from "@/modules/auth/hooks/use-active-session";
 import { getSession } from "@/modules/auth/utils/get-session";
 import { LegalPromptController } from "@/modules/legal/components/legal-prompt-controller";
+import { PrivacySync } from "@/modules/privacy/components/privacy-sync";
 
 export const Route = createFileRoute("/app")({
 	// ? The whole private area stays out of the search engines; the pages below only name themselves.
@@ -47,6 +48,7 @@ function RouteComponent() {
 				</main>
 				<AlertCenter alerts={alerts} seenStorageKey="alerts-seen" />
 				<LegalPromptController />
+				<PrivacySync />
 			</div>
 		</AbilityProvider>
 	);

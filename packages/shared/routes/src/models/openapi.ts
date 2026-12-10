@@ -8,6 +8,7 @@ export const openApiTag = z.enum([
   "Health",
   "Legal",
   "Post",
+  "Privacy",
   "User",
 ]);
 

@@ -21,9 +21,9 @@ const legal = { accepted: true, enforced: false, pending: [], upcoming: [] };
 describe("getSession", () => {
 	it("returns the user of the cached session", async () => {
 		const queryClient = new QueryClient();
-		setSessionData({ queryClient, session: { user, session: { id: "s1", expiresAt: "2030-01-01T00:00:00.000Z" }, legal } });
+		setSessionData({ queryClient, session: { user, session: { id: "s1", expiresAt: "2030-01-01T00:00:00.000Z" }, legal, privacy: null } });
 
-		expect(await getSession(queryClient)).toEqual({ user, legal });
+		expect(await getSession(queryClient)).toEqual({ user, legal, privacy: null });
 	});
 
 	it("returns null when the cached session is anonymous", async () => {

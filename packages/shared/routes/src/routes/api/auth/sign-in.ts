@@ -1,6 +1,11 @@
 import z from "zod";
 
-import { legalStatusModel, sessionModel, userModel } from "../../../models";
+import {
+  legalStatusModel,
+  privacyConsentModel,
+  sessionModel,
+  userModel,
+} from "../../../models";
 import { authValidator, usernameValidator } from "../../../validators";
 
 export const signInBody = z.object({
@@ -19,6 +24,7 @@ export const signInResponse = z.object({
   user: userModel,
   session: sessionModel,
   legal: legalStatusModel,
+  privacy: privacyConsentModel.nullable(),
 });
 
 export type SignInBody = z.input<typeof signInBody>;

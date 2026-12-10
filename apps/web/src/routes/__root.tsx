@@ -12,6 +12,7 @@ import type { RouteContext } from "@/types/tanstack-router";
 
 import "@/lib/sentry/sentry-sdk";
 
+import { PrivacyConsentPopup } from "@/modules/privacy/components/privacy-consent-popup";
 import { TrackingManager } from "@/modules/privacy/components/tracking-manager";
 import { SettingsManager } from "@/modules/settings/components/settings-manager";
 import { AppUpdatePopup } from "@/modules/update/components/app-update-popup";
@@ -38,6 +39,7 @@ function RootComponent() {
 					<TrackingManager />
 					<SettingsManager />
 					<AppUpdatePopup />
+					<PrivacyConsentPopup />
 					<Outlet />
 					<DevtoolsWrapper />
 				</Tooltip.provider>
