@@ -1,12 +1,11 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
-import { AlertCenter } from "@web/alert";
 import { AbilityProvider } from "@web/authorization";
 import { NO_INDEX } from "@web/seo";
 
-import { alerts } from "@/core/alerts";
 import { routes } from "@/core/routes";
 import { AppHeader } from "@/layout/header/app-header";
+import { AlertsController } from "@/modules/alerts/components/alerts-controller";
 import { useActiveSession } from "@/modules/auth/hooks/use-active-session";
 import { getSession } from "@/modules/auth/utils/get-session";
 import { LegalPromptController } from "@/modules/legal/components/legal-prompt-controller";
@@ -46,7 +45,7 @@ function RouteComponent() {
 				<main className="h-svh-no-header w-full overflow-y-auto">
 					<Outlet />
 				</main>
-				<AlertCenter alerts={alerts} seenStorageKey="alerts-seen" />
+				<AlertsController />
 				<LegalPromptController />
 				<PrivacySync />
 			</div>

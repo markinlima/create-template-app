@@ -73,7 +73,11 @@ bun run dev
   - `model-plugin.ts`: registers the named models (`"ErrorModel"`...) on a route, so its `response` can refer to them by name.
   - `auth-plugin.ts`: reads the session through Better Auth and puts `session` in the handler. It answers 401 without a session, and with `auth.email_not_verified` when the e-mail isn't verified (both can be turned off per route).
 - **`http/routes/<domain>/`**: one file per operation, named `<verb>-<resource>.ts` after its `operationId`, and a `routes.ts` that groups the domain. `http/routes/routes.ts` joins the domains.
-- **`lib/`**: the external libs' configuration. `auth.ts` is Better Auth; `email.ts` is the placeholder for the e-mail provider.
+- **`cron/`**: the scheduled jobs (`createCronjob` in `utils/`), one file each, listed in `jobs.ts` and registered by `server.ts` with the `cron` plugin of Elysia.
+- **`services/`**: logic that reads or writes the database and is used by more than one route (`legal/`, `accounts/`).
+- **`constants/`**: the periods and limits (`legal.ts`, `accounts.ts`) and the example legal texts.
+- **`test/`**: helpers of the e2e specs (accounts, calls, the legal reset).
+- **`lib/`**: the external libs' configuration: Better Auth, the e-mail (`email/`), Redis (`redis.ts`) and the cache over it (`cache.ts`). `auth.ts` is Better Auth; `email.ts` is the placeholder for the e-mail provider.
 - **`mappers/`**: the database row → public model. A route never returns a row: it goes through a mapper, so an internal column (a hash, a flag) can't leak.
 - **`errors/`**: the errors the app raises on purpose (`AppError` and the HTTP ones). Throwing one stops the flow, and `utils/error-handler.ts` turns it into the response.
 - **`utils/`**: the error handler, the default responses and `noResponse()` for the 204 routes.
@@ -146,8 +150,9 @@ A real API built on this base has more, and the template leaves it out on purpos
 - Row-level security in Postgres. (Authorization by role and ability is in: see Permissions.)
 - Audit logs in the transaction of each change.
 - Observability (Sentry and OpenTelemetry), rate limiting, and the Redis backoff of the sign-in.
-- Password reset, e-mail change and account deletion (the Better Auth endpoints exist; the routes don't).
-- Queues, cron jobs, server-sent events and webhooks.
+- Password reset and e-mail change (the Better Auth endpoints exist; the routes don't).
+- The e-mail that tells users a new legal version was published (needs a queue).
+- Queues, server-sent events and webhooks.
 
 ## Placeholders
 

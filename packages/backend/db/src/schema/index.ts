@@ -1,5 +1,6 @@
 export * from "./account-deletions";
 export * from "./accounts";
+export * from "./alerts";
 export * from "./legal-acceptances";
 export * from "./legal-documents";
 export * from "./privacy-consents";

@@ -4,20 +4,21 @@
 
 ### Release notes in the app layout
 
-The app mounts `AlertCenter` in its signed-in layout, with the list of notes
-from its own module and one "seen" key:
+The app mounts `AlertCenter` in its signed-in layout, with the list its API
+answers and one "seen" key per user, and only once the list has loaded:
 
 ```tsx
-// apps/web: routes/app/route.tsx (simplified)
-<main>
-  <Outlet />
-  <AlertCenter alerts={alerts} seenStorageKey="alerts-seen" />
-</main>;
+// apps/web: modules/alerts/components/alerts-controller.tsx (simplified)
+const alerts = useAlertItems(); // undefined while it loads
+
+if (!alerts) return null;
+
+return <AlertCenter alerts={alerts} seenStorageKey={`alerts-seen:${user.id}`} />;
 ```
 
-The list lives in the app (`core/alerts.ts`). Its alerts are markdown notes
-with `importance: "low"`, so the user can close the dialog at any time. The
-app does not pass `onSeen`, so nothing is sent to the API.
+Each alert carries its `endsAt`, so the lib drops the ones that ended. The app
+does not pass `onSeen`, so nothing is sent to the API: "seen" lives in the
+browser.
 
 ### One key per user
 
@@ -63,14 +64,15 @@ puts the most important first. Do not rely on the order of the list for this.
 
 ## Common mistakes
 
-| Mistake                                     | What happens                                                                                          | Fix                                                         |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| A `seenStorageKey` shared by every user     | seen alerts carry over to other users of the browser                                                  | Include the user id in the key                              |
-| Passing a list that is still loading        | the ids that are not in the list yet are removed from the browser, so an alert seen before comes back | Pass the whole list only once it is loaded                  |
-| Changing an alert's `id`                    | the alert counts as new and shows again                                                               | Keep ids stable; use a new id for a new notice              |
-| Using `useAlertQueue` outside the dialog    | it throws                                                                                             | Use it only in a content component, or in a part's children |
-| Using the parts outside a content component | `AlertCenter.nextButton` throws through the queue hook                                                | Render them inside a content component                      |
-| An alert whose `type` has no component      | it is skipped, not shown                                                                              | Register the component in `contentComponents`               |
+| Mistake                                                         | What happens                                                                                          | Fix                                                         |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| A `seenStorageKey` shared by every user                         | seen alerts carry over to other users of the browser                                                  | Include the user id in the key                              |
+| Mounting `AlertCenter` with the list of a query that is loading | the ids that are not in the list yet are removed from the browser, so an alert seen before comes back | Mount it only once the query has data                       |
+| Passing a list that is still loading                            | the ids that are not in the list yet are removed from the browser, so an alert seen before comes back | Pass the whole list only once it is loaded                  |
+| Changing an alert's `id`                                        | the alert counts as new and shows again                                                               | Keep ids stable; use a new id for a new notice              |
+| Using `useAlertQueue` outside the dialog                        | it throws                                                                                             | Use it only in a content component, or in a part's children |
+| Using the parts outside a content component                     | `AlertCenter.nextButton` throws through the queue hook                                                | Render them inside a content component                      |
+| An alert whose `type` has no component                          | it is skipped, not shown                                                                              | Register the component in `contentComponents`               |
 
 ## Writing alert text
 

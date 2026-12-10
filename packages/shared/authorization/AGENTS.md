@@ -3,8 +3,8 @@
 ## What it is
 
 The place where "who can do what" is defined for the monorepo, with [CASL](https://casl.js.org). It builds an ability from a
-user and exposes `defineAbilityFor`. It ships a small **example** (`EXAMPLE:` marker): the `admin` and `user` roles and an
-`ExamplePost` subject.
+user and exposes `defineAbilityFor`. It ships a small **example** (`EXAMPLE:` marker): the `admin`, `manager` and `user` roles, the `LegalDocument` and `Alert`
+subjects (a manager keeps the legal documents and the alerts; only an admin deletes them) and an `ExamplePost` subject.
 
 ## Main technologies
 

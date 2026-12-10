@@ -28,6 +28,7 @@ export function definePermissions(
   // EXAMPLE: a manager keeps the legal documents and the alerts (drafts, edits, publishing) but can't delete them: that is the admin's.
   if (user.role === "manager") {
     can(["read", "create", "update"], "LegalDocument");
+    can(["read", "create", "update"], "Alert");
     return;
   }
 

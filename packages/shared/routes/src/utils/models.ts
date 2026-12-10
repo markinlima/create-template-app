@@ -1,9 +1,11 @@
 import {
+  alertModel,
   errorModel,
   healthModel,
   legalDocumentModel,
   legalDocumentSummaryModel,
   legalStatusModel,
+  managedAlertModel,
   privacyConsentModel,
   sessionModel,
   userModel,
@@ -17,7 +19,9 @@ import {
 const models = {
   ErrorModel: errorModel,
   HealthModel: healthModel,
+  AlertModel: alertModel,
   LegalDocumentModel: legalDocumentModel,
+  ManagedAlertModel: managedAlertModel,
   LegalDocumentSummaryModel: legalDocumentSummaryModel,
   LegalStatusModel: legalStatusModel,
   PrivacyConsentModel: privacyConsentModel,

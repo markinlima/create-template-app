@@ -25,6 +25,16 @@ describe("openapi document", () => {
 
 		expect(document.paths["/users/me"].get.operationId).toBe("get-me");
 		expect(document.paths["/healthz"].get.operationId).toBe("get-health");
+
+		expect(document.paths["/legal/{kind}"].get.operationId).toBe("get-legal-document");
+		expect(document.paths["/legal/acceptances"].post.operationId).toBe("accept-legal-documents");
+		expect(document.paths["/legal-documents/{id}/publish"].post.operationId).toBe("publish-legal-document");
+		expect(document.paths["/legal-documents/{id}"].delete.operationId).toBe("delete-legal-document");
+		expect(document.paths["/privacy/consents"].post.operationId).toBe("save-privacy-consent");
+		expect(document.paths["/alerts/"].get.operationId).toBe("list-alerts");
+		expect(document.paths["/alerts-manage/publish"].post.operationId).toBe("publish-alerts");
+		expect(document.paths["/auth/request-account-deletion"].post.operationId).toBe("request-account-deletion");
+		expect(document.paths["/auth/delete-account"].post.operationId).toBe("delete-account");
 	});
 
 	it("publishes the named models as components, without circular references", async () => {
