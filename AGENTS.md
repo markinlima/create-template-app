@@ -45,6 +45,8 @@ scripts/            # setup-project (starts the Docker environment), clear, and 
 - **Working examples are marked with `EXAMPLE:`** (and an `example-*` folder or file name when possible): demo code that shows the right pattern and is meant to be adapted or removed. `grep -rn "EXAMPLE:"` lists them. Before copying anything, read [docs/using-the-template.md](docs/using-the-template.md).
 - Libs in `packages/web` are generic: no API client, routes, env or product code. See each lib's `AGENTS.md`.
 - Rules live in `.agents/rules/` (`ai/`, `backend/`, `doc/`, `git/`, `global/`, `typescript/`, `react/`, `web/`). `CLAUDE.md` files contain exactly `@AGENTS.md` and are never edited.
+- **Bun first.** Bun is the main tool; use its built-ins (S3, Redis, SQL, password, file, serve, test) before adding a package. A new library is always asked first.
+- New project: the `create-new-project` skill interviews the user and writes `DECISIONS.md` and `PLAN.md` before any code. It never scaffolds anything.
 - Status line: the `statusline` skill installs `.agents/scripts/statusline.sh`.
 - Testing is baseline-plus-memory: see `.agents/rules/global/testing.md` and each workspace's `.agents/memory/testing.md`.
 - Subagents live in `.agents/agents/`; `.agents/settings.json` holds the shared Claude Code settings (auto-compact window). When to use each is in `.agents/rules/ai/subagents.md`.

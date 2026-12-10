@@ -23,6 +23,7 @@ The domain of the project (posts, chats, payments...) is not here: a new domain 
 
 Shared with the queue workers. Read them before the change they cover:
 
+- [`dont-repeat-yourself.md`](../../.agents/rules/backend/dont-repeat-yourself.md) — one business rule, one route: never serve two rules with one route, handler or contract.
 - [`streaming-large-payloads.md`](../../.agents/rules/backend/streaming-large-payloads.md) — never buffer an unbounded upload or download in memory.
 
 ## Useful scripts
