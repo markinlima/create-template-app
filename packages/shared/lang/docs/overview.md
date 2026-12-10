@@ -29,10 +29,10 @@ fail only at runtime. This package makes both a build-time error.
 
 | Term              | Meaning                                                                                                                                        |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Base locale       | The locale the texts are written in first (`pt-BR`). Its keys define the keys of every other locale.                                           |
+| Base locale       | The locale every other one falls back to (`en`). Its keys define the keys of every other locale.                                               |
 | Supported locales | The list every app must implement (`pt-BR` and `en` today). A locale missing in an app is a type error and a generation error.                 |
 | Messages          | The texts of one locale: a flat object from a key (`settings_title`) to a text.                                                                |
 | Configuration     | What `defineLang` returns: the output folder, the strategy and the messages.                                                                   |
-| Strategy          | Where the language comes from, in order (for example `localStorage`, then `preferredLanguage`, then `baseLocale`).                             |
+| Strategy          | Where the language comes from, in order (for example `cookie`, then `preferredLanguage`, then `baseLocale`).                                   |
 | Generation        | Writes the messages as JSON, builds an inlang project, and compiles it into typed code in the output folder. Rewritten each time, git-ignored. |
 | `m.<key>()`       | The typed function the app calls for each key. An unknown key is a type error.                                                                 |

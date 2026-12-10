@@ -5,6 +5,7 @@ import { cn } from "tailwind-variants";
 import { Button } from "@web/ui/button";
 
 import { routes } from "@/core/routes";
+import { m } from "@/gen/i18n/paraglide/messages";
 
 export function PageNotFound() {
 	return (
@@ -19,17 +20,15 @@ export function PageNotFound() {
 					</div>
 
 					<div className="space-y-3">
-						<h1 className="text-2xl font-bold">Oops! Página não encontrada</h1>
-						<p className="text-muted-foreground leading-relaxed">
-							A página que você está procurando não existe ou foi movida para outro local.
-						</p>
+						<h1 className="text-2xl font-bold">{m.status_page_not_found_title()}</h1>
+						<p className="text-muted-foreground leading-relaxed">{m.status_page_not_found_text()}</p>
 					</div>
 
 					<div className="flex flex-col gap-3">
 						<Link to={routes.HOME_URL}>
 							<Button raised className="w-full">
 								<ArrowBigLeft />
-								Voltar para o início
+								{m.common_back_home()}
 							</Button>
 						</Link>
 					</div>

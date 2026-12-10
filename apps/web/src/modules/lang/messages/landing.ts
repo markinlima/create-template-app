@@ -1,0 +1,28 @@
+export const landingMessages = {
+	"pt-BR": {
+		landing_home_head: "Início",
+		landing_home_text: "Página inicial de exemplo. Edite ou apague à vontade.",
+		landing_home_private_area: "Área logada",
+		landing_home_toast_button: "Disparar toast",
+		landing_home_toast_title: "Funcionou!",
+		landing_home_toast_description: "Exemplo do @web/toast.",
+		landing_about_title: "Sobre",
+		landing_about_text: "Conteúdo de exemplo.",
+		app_home_signed_in_as: "Você está logado como {name}.",
+		app_home_can_edit: "Você pode editar este post de exemplo.",
+		app_home_title: "Área logada",
+	},
+	en: {
+		landing_home_head: "Home",
+		landing_home_text: "Example home page. Edit or delete it freely.",
+		landing_home_private_area: "Private area",
+		landing_home_toast_button: "Fire toast",
+		landing_home_toast_title: "It worked!",
+		landing_home_toast_description: "Example of @web/toast.",
+		landing_about_title: "About",
+		landing_about_text: "Example content.",
+		app_home_signed_in_as: "You are signed in as {name}.",
+		app_home_can_edit: "You can edit this example post.",
+		app_home_title: "Private area",
+	},
+};

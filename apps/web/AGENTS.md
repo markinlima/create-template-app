@@ -51,9 +51,9 @@ The locales are defined once, in [`@shared/lang`](../../packages/shared/lang/AGE
 `bun run type:generate-messages` (run by `dev` and `build:prepare`) writes the inlang project and compiles it with [Paraglide](https://inlang.com/m/gerre34r/library-inlang-paraglideJs) into `src/gen/i18n` (generated, git-ignored, never edited). The app reads the typed `m.<key>()` from `@/gen/i18n/paraglide/messages`; the Vite plugin recompiles in `dev` and `build`.
 
 - **Every user-facing text is a message**, added to every locale. Keys are `snake_case`, grouped by prefix (`settings_`, `auth_`). A new area is a new file in `messages/`, joined in `lang.ts`.
-- The language comes from the user's choice (`localStorage`), then the browser, then the base locale (`strategy` in `lang.ts`, the app's own); the URL is not localized. `setLocale` reloads the page.
+- The language comes from the user's choice (the `PARAGLIDE_LOCALE` cookie, which the API reads too), then the browser, then the base locale (`en`, also the fallback of the API) (`strategy` in `lang.ts`, the app's own); the URL is not localized. `setLocale` reloads the page.
 - A Vite build (the integration tests run one) rewrites `src/gen/i18n/paraglide` as virtual modules, which `tsc` can't read: run `bun run type:generate-messages` again before a type-check.
-- Only the settings page is translated, as an `EXAMPLE:`; the other pages still have literal pt-BR texts to migrate.
+- Every page of the app and of the admin panel is translated, one `messages/` file per area (`common`, `auth`, `status`, `landing`, `admin`...). A file with tests must not import `m`: the generated messages are virtual modules that only Vite resolves.
 
 ## Placeholders
 

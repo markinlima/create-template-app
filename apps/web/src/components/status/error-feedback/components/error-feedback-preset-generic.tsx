@@ -7,8 +7,9 @@ import { getRandomItem } from "@web/shared/utils";
 import { Button } from "@web/ui/button";
 
 import { APP_CONFIG } from "@/core/info";
-import { errorPhrases, errorTitles } from "@/core/phrases";
+import { getErrorPhrases, getErrorTitles } from "@/core/phrases";
 import { routes } from "@/core/routes";
+import { m } from "@/gen/i18n/paraglide/messages";
 
 import type { errorFeedbackVariants } from "../constants/error-feedback-variants";
 import { ErrorFeedbackActions } from "./error-feedback-actions";
@@ -39,8 +40,8 @@ export function ErrorFeedbackPresetGeneric({
 	...props
 }: ErrorFeedbackPresetGenericProps) {
 	const [phrases] = useState(() => ({
-		title: title || getRandomItem(errorTitles),
-		description: description || getRandomItem(errorPhrases),
+		title: title || getRandomItem(getErrorTitles()),
+		description: description || getRandomItem(getErrorPhrases()),
 	}));
 
 	return (
@@ -54,22 +55,22 @@ export function ErrorFeedbackPresetGeneric({
 				{!!reset && (
 					<Button raised onClick={reset} variant="outline">
 						<RefreshCwIcon />
-						Tentar Novamente
+						{m.common_try_again()}
 					</Button>
 				)}
 				{!!showHomeButton && (
 					<Link to={routes.HOME_URL} className="flex items-center gap-2">
 						<Button raised variant="outline">
 							<HomeIcon />
-							Voltar para o início
+							{m.common_back_home()}
 						</Button>
 					</Link>
 				)}
 			</ErrorFeedbackActions>
 			<p className="text-muted-foreground text-center text-sm">
-				Se o problema persistir, entre em contato com o
+				{m.status_error_support_prefix()}
 				<a href={APP_CONFIG.social.support} target="_blank" className="text-info ml-1 underline" rel="noopener">
-					suporte técnico!
+					{m.status_error_support_link()}
 				</a>
 			</p>
 		</ErrorFeedbackRoot>

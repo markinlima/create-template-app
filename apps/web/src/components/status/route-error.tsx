@@ -3,6 +3,7 @@ import { isAxiosError } from "axios";
 import { AlertTriangleIcon, LockKeyholeIcon, SearchXIcon } from "lucide-react";
 
 import { ErrorFeedback } from "@/components/status/error-feedback";
+import { m } from "@/gen/i18n/paraglide/messages";
 
 /** What a route shows when it fails to load, depending on what the API answered. It is the default of the router. */
 export function RouteError({ error }: ErrorComponentProps) {
@@ -11,8 +12,8 @@ export function RouteError({ error }: ErrorComponentProps) {
 			return (
 				<ErrorFeedback.presets.generic
 					icon={SearchXIcon}
-					title="Conteúdo não encontrado"
-					description="O conteúdo que você está procurando não existe ou foi removido."
+					title={m.status_not_found_title()}
+					description={m.status_not_found_text()}
 					error={error}
 					className="flex h-full w-full items-center justify-center"
 				/>
@@ -22,8 +23,8 @@ export function RouteError({ error }: ErrorComponentProps) {
 			return (
 				<ErrorFeedback.presets.generic
 					icon={LockKeyholeIcon}
-					title="Acesso negado"
-					description="Você não tem permissão para acessar esse conteúdo."
+					title={m.status_forbidden_title()}
+					description={m.status_forbidden_text()}
 					error={error}
 					className="flex h-full w-full items-center justify-center"
 				/>
@@ -33,8 +34,8 @@ export function RouteError({ error }: ErrorComponentProps) {
 			return (
 				<ErrorFeedback.presets.generic
 					icon={AlertTriangleIcon}
-					title="Erro na solicitação"
-					description="O servidor não pôde processar a solicitação devido a um erro no formato da requisição."
+					title={m.status_bad_request_title()}
+					description={m.status_bad_request_text()}
 					error={error}
 					className="flex h-full w-full items-center justify-center"
 				/>

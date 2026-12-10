@@ -3,10 +3,10 @@ import { useState } from "react";
 import { getRandomItem } from "@web/shared/utils";
 
 import { AppLogo } from "@/components/brand/app-logo";
-import { loadingPhrases } from "@/core/phrases";
+import { getLoadingPhrases } from "@/core/phrases";
 
 export function SplashScreen() {
-	const [phrase] = useState(() => getRandomItem(loadingPhrases));
+	const [phrase] = useState(() => getRandomItem(getLoadingPhrases()));
 
 	return (
 		<section className="dark flex h-svh w-full flex-col items-center justify-center gap-2">

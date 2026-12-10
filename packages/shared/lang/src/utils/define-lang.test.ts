@@ -15,7 +15,7 @@ describe("defineLang", () => {
       en: { title: "Hi" },
     });
     expect(config.strategy).toEqual([
-      "localStorage",
+      "cookie",
       "preferredLanguage",
       "baseLocale",
     ]);
@@ -35,12 +35,12 @@ describe("defineLang", () => {
     const config = defineLang({
       output: "./gen",
       locales: {
-        "pt-BR": { title: "Oi" },
-        // @ts-expect-error: `en` lacks the key `title`
-        en: {},
+        en: { title: "Hi" },
+        // @ts-expect-error: `pt-BR` lacks the key `title`
+        "pt-BR": {},
       },
     });
 
-    expect(config.locales.en).toEqual({});
+    expect(config.locales["pt-BR"]).toEqual({});
   });
 });

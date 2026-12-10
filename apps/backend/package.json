@@ -33,6 +33,7 @@
 		"@casl/ability": "catalog:",
 		"@shared/authorization": "workspace:*",
 		"@shared/env": "workspace:*",
+		"@shared/lang": "workspace:*",
 		"@shared/routes": "workspace:*",
 		"better-auth": "^1.6.11",
 		"drizzle-orm": "^1.0.0-rc.5-ab785fc",

@@ -28,9 +28,11 @@ export interface LangOptions<TMessages extends Messages> {
   output: string;
   /**
    * Where the language comes from, in order.
-   * @defaultValue ["localStorage", "preferredLanguage", "baseLocale"]
+   * @defaultValue ["cookie", "preferredLanguage", "baseLocale"]
    */
   strategy?: LocaleStrategy[];
+  /** Domain of the language cookie. Leave it out for a cookie of the page's own host; set it (`.example.com`) when the API is on another subdomain and must read it. */
+  cookieDomain?: string;
   /** The texts of every locale in `locales` of `@shared/lang`. A missing locale or key is a type error. */
   locales: LocalesMessages<TMessages>;
 }
@@ -39,5 +41,6 @@ export interface LangOptions<TMessages extends Messages> {
 export interface LangConfig {
   output: string;
   strategy: LocaleStrategy[];
+  cookieDomain?: string;
   locales: Record<string, Messages>;
 }

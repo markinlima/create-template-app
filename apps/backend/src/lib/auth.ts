@@ -6,6 +6,7 @@ import { db } from "@backend/db";
 import * as schema from "@backend/db/schema";
 
 import { env } from "@/env";
+import { translate } from "@/lang/translate";
 
 import { sendEmail } from "./email";
 
@@ -55,8 +56,8 @@ export const auth = betterAuth({
 			sendVerificationOTP: async ({ email, otp }) => {
 				await sendEmail({
 					to: email,
-					subject: "Seu código de verificação",
-					text: `Seu código de verificação é ${otp}. Ele expira em alguns minutos.`,
+					subject: translate("email_otp_subject"),
+					text: translate("email_otp_body", { params: { otp } }),
 				});
 			},
 		}),
