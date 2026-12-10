@@ -9,5 +9,12 @@ export const routes = {
 	LEGAL_ACCEPT_URL: "/legal/accept",
 	TERMS_URL: "/legal/terms",
 	PRIVACY_URL: "/legal/privacy",
+	ADMIN_URL: "/admin",
+	ADMIN_LEGAL_URL: "/admin/legal",
+	ADMIN_LEGAL_NEW_URL: "/admin/legal/new",
+	ADMIN_LEGAL_EDIT_URL: "/admin/legal/$documentId",
+	ADMIN_ALERTS_URL: "/admin/alerts",
+	ADMIN_PRIVACY_URL: "/admin/privacy",
+	ADMIN_ACCOUNT_URL: "/admin/account",
 	SERVER_ERROR_URL: "/error/server-error",
 } as const;

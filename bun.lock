@@ -54,6 +54,7 @@
         "@rolldown/plugin-babel": "^0.3.1",
         "@sentry/react": "^11.12.0",
         "@sentry/vite-plugin": "^11.12.0",
+        "@shared/authorization": "workspace:*",
         "@shared/env": "workspace:*",
         "@shared/routes": "workspace:*",
         "@shared/utils": "workspace:*",
