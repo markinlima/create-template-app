@@ -16,6 +16,7 @@
     "embla-carousel": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "catalog:",
+    "react-day-picker": "^10.0.2",
     "react-dom": "catalog:",
     "@web/shared": "workspace:*"
   },

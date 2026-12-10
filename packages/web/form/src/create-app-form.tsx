@@ -4,6 +4,7 @@ import { CentsField } from "./components/fields/cents-field";
 import { CheckboxField } from "./components/fields/checkbox-field";
 import { ColorPickerField } from "./components/fields/color-picker-field";
 import { CropImageField } from "./components/fields/crop-image-field";
+import { DatePickerField } from "./components/fields/date-picker-field";
 import { NumberField } from "./components/fields/number-field";
 import { OTPField } from "./components/fields/otp-field";
 import { PasswordField } from "./components/fields/password-field";
@@ -29,6 +30,7 @@ const builtInFieldComponents = {
   TagsField,
   NumberField,
   CentsField,
+  DatePickerField,
   RadioField,
   CheckboxField,
   SimpleRelativeDatePicker,
