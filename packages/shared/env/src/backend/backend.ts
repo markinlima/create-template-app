@@ -3,6 +3,8 @@ import z from "zod";
 import { formatEnvVariables } from "../utils";
 import { nodeEnv } from "../utils/node-env";
 import { databaseEnvSchema } from "./database";
+import { emailEnvSchema } from "./email";
+import { redisEnvSchema } from "./redis";
 
 const schema = z
   .object({
@@ -23,7 +25,9 @@ const schema = z
     SENTRY_DSN: z.url().optional(),
     SENTRY_RELEASE: z.string().optional(),
   })
-  .and(databaseEnvSchema);
+  .and(databaseEnvSchema)
+  .and(redisEnvSchema)
+  .and(emailEnvSchema);
 
 const formattedSchema = z.preprocess(formatEnvVariables, schema);
 export const backendEnvSchema = formattedSchema;

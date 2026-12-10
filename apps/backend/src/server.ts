@@ -4,6 +4,8 @@ import { runMigrations } from "@backend/db/migrator";
 
 import { app } from "./app";
 import { env } from "./env";
+import { checkRedis } from "./lib/check-redis";
+import { checkEmail } from "./lib/email/check-email";
 
 if (env.RUN_MIGRATIONS) {
 	try {
@@ -13,6 +15,8 @@ if (env.RUN_MIGRATIONS) {
 		throw error;
 	}
 }
+
+await Promise.all([checkRedis(), checkEmail()]);
 
 app.listen({ port: env.PORT, hostname: "0.0.0.0" }, ({ url }) => {
 	console.log(styleText("green", `🚀 HTTP server running at ${url}`));

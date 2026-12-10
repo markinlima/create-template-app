@@ -8,6 +8,7 @@ const ownEnv = {
   CORS_ORIGIN: "http://localhost:5173",
   BETTER_AUTH_SECRET: "a".repeat(32),
   BETTER_AUTH_URL: "http://localhost:3333",
+  REDIS_URL: "redis://localhost:6379",
 };
 
 const env = {
@@ -44,6 +45,22 @@ describe("backendEnvSchema", () => {
     it("should default PORT to 3333", () => {
       expect(parsed).toMatchObject({ PORT: 3333 });
     });
+  });
+
+  it("should not require the e-mail settings", () => {
+    expect(failedKeys(backendEnvSchema, env)).toEqual([]);
+  });
+
+  it("should coerce NODEMAILER_PORT to a number", () => {
+    expect(
+      backendEnvSchema.parse({ ...env, NODEMAILER_PORT: "587" }),
+    ).toMatchObject({ NODEMAILER_PORT: 587 });
+  });
+
+  it("should reject a NODEMAILER_FROM that is not an e-mail", () => {
+    expect(
+      failedKeys(backendEnvSchema, { ...env, NODEMAILER_FROM: "nope" }),
+    ).toEqual(["NODEMAILER_FROM"]);
   });
 
   it("should coerce PORT to a number", () => {

@@ -32,8 +32,8 @@ Run from `apps/backend`:
 
 - `bun run dev`: the dev server, with reload.
 - `bun run start`: the server in production mode.
-- `bun run test:unit`: the unit tests (error handler, plugins); no database needed.
-- `bun run test:e2e`: the e2e tests (auth and the OpenAPI document); needs the database of `.env.test` migrated.
+- `bun run test:unit`: the unit tests (error handler, plugins, cache, e-mail mode); no database or Redis needed.
+- `bun run test:e2e`: the e2e tests (auth and the OpenAPI document); needs the Postgres and the Redis of `.env.test`, with the migrations applied.
 - `bun run test:all`: both.
 - `bun run db:generate -- <name>`: a new migration after a change in `packages/backend/db/src/schema`.
 - `bun run db:migrate`: applies the pending migrations.
@@ -43,14 +43,14 @@ Run from `apps/backend`:
 ## Running it locally
 
 ```bash
-docker compose up -d                    # Postgres 18 on localhost:5432 (user and database: app)
-cp .env.example .env                    # fill BETTER_AUTH_SECRET (at least 32 characters)
+docker compose up -d                    # the services: Postgres 18 (user and database: app) and Redis
+cp .env.example .env                    # fill BETTER_AUTH_SECRET (at least 32 characters); the e-mail settings can stay empty (console mode)
 bun run db:migrate                      # or RUN_MIGRATIONS=true, applied at start
 bun run test:all                        # the suites run against the app_test database
 bun run dev
 ```
 
-`.env.test` is committed on purpose: it has test values only, for the Postgres of `docker-compose.yml`. Bun loads it when `NODE_ENV=test`. In the test environment the e-mail verification code is always `123456`.
+`.env.test` is committed on purpose: it has test values only, for the Postgres and the Redis of the compose services. Bun loads it when `NODE_ENV=test`. In the test environment the e-mail verification code is always `123456`.
 
 ## Project structure (`src/`)
 

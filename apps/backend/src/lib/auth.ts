@@ -8,7 +8,7 @@ import * as schema from "@backend/db/schema";
 import { env } from "@/env";
 import { translate } from "@/lang/translate";
 
-import { sendEmail } from "./email";
+import { sendEmail } from "./email/send-email";
 
 /** The sessions last 30 days; a revoked session (sign-out, password reset) is removed from the table right away. */
 export const SESSION_DURATION_IN_SECONDS = 60 * 60 * 24 * 30;
