@@ -53,6 +53,7 @@
 		"@shared/utils": "workspace:*",
 		"@tailwindcss/vite": "^4.3.3",
 		"@tanstack/devtools-vite": "^0.8.5",
+		"@tanstack/markdown": "catalog:",
 		"@tanstack/react-devtools": "^0.10.13",
 		"@tanstack/react-form": "catalog:",
 		"@tanstack/react-form-devtools": "^0.2.34",

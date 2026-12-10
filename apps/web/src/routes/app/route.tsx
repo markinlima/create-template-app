@@ -9,6 +9,7 @@ import { routes } from "@/core/routes";
 import { AppHeader } from "@/layout/header/app-header";
 import { useActiveSession } from "@/modules/auth/hooks/use-active-session";
 import { getSession } from "@/modules/auth/utils/get-session";
+import { LegalPromptController } from "@/modules/legal/components/legal-prompt-controller";
 
 export const Route = createFileRoute("/app")({
 	// ? The whole private area stays out of the search engines; the pages below only name themselves.
@@ -23,6 +24,11 @@ export const Route = createFileRoute("/app")({
 
 		if (!session.user.emailVerified) {
 			throw redirect({ to: routes.VERIFY_EMAIL_URL, search: { email: session.user.email } });
+		}
+
+		// ? The time to accept the legal documents ran out: a page of its own, and back here after accepting. Before that, a prompt asks.
+		if (session.legal.enforced) {
+			throw redirect({ to: routes.LEGAL_ACCEPT_URL });
 		}
 
 		return { session };
@@ -40,6 +46,7 @@ function RouteComponent() {
 					<Outlet />
 				</main>
 				<AlertCenter alerts={alerts} seenStorageKey="alerts-seen" />
+				<LegalPromptController />
 			</div>
 		</AbilityProvider>
 	);

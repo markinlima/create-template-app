@@ -9,6 +9,7 @@ import { UnauthorizedError } from "@/errors/http/unauthorized-error";
 import { modelPlugin } from "@/http/plugins/model-plugin";
 import { auth, spendPasswordCheckTime } from "@/lib/auth";
 import { toSessionModel, toUserModel } from "@/mappers/user";
+import { getLegalStatus } from "@/services/legal/get-legal-status";
 import { defaultResponseDetails, defaultResponses } from "@/utils/responses";
 
 export const signInRoute = new Elysia().use(modelPlugin()).post(
@@ -45,6 +46,7 @@ export const signInRoute = new Elysia().use(modelPlugin()).post(
 		return status(200, {
 			user: toUserModel(response.user),
 			session: toSessionModel(session),
+			legal: await getLegalStatus(response.user.id),
 		});
 	},
 	{

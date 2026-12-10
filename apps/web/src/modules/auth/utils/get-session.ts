@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 
 import { getSessionQueryOptions } from "@/gen/api/hooks/useGetSession";
+import { SESSION_STALE_TIME_IN_MS } from "@/modules/auth/constants/session-stale-time";
 import type { Session } from "@/modules/auth/types/session";
 
 /**
@@ -10,7 +11,7 @@ import type { Session } from "@/modules/auth/types/session";
  * @param queryClient - The client of the router context.
  */
 export async function getSession(queryClient: QueryClient): Promise<Session | null> {
-	const { session } = await queryClient.query({ ...getSessionQueryOptions(), staleTime: "static" });
+	const { session } = await queryClient.query({ ...getSessionQueryOptions(), staleTime: SESSION_STALE_TIME_IN_MS });
 
-	return session ? { user: session.user } : null;
+	return session ? { user: session.user, legal: session.legal } : null;
 }

@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 
 import { type SignUpBody, signUpBody } from "@shared/routes/api/auth";
 import { Field, Form } from "@web/form";
@@ -8,6 +9,8 @@ import { useRequestEmailVerification } from "@/gen/api/hooks/useRequestEmailVeri
 import { useSignUp } from "@/gen/api/hooks/useSignUp";
 import { m } from "@/gen/i18n/paraglide/messages";
 import { useAppForm } from "@/modules/form/lib/app-form";
+import { LegalConsentCheckbox } from "@/modules/legal/components/legal-consent-checkbox";
+import { useCurrentLegalDocuments } from "@/modules/legal/hooks/use-current-legal-documents";
 
 /** Creates an unverified account, asks for the verification code and goes on to the page that receives it. */
 export function SignUpForm() {
@@ -15,13 +18,24 @@ export function SignUpForm() {
 	const { mutateAsync: signUp } = useSignUp();
 	const { mutateAsync: requestEmailVerification } = useRequestEmailVerification();
 
+	const { terms, privacy, hasDocuments } = useCurrentLegalDocuments();
+	const [acceptedLegal, setAcceptedLegal] = useState(false);
+
 	const defaultValues: SignUpBody = { name: "", username: "", email: "", password: "" };
 
 	const form = useAppForm({
 		defaultValues,
 		validators: { onChange: signUpBody, onSubmit: signUpBody },
 		onSubmit: async ({ value }) => {
-			const data = signUpBody.parse(value);
+			// ? Nothing to accept until both documents are published; from then on the box is required (the API checks it too).
+			if (hasDocuments && !acceptedLegal) {
+				throw new Error(m.legal_consent_required());
+			}
+
+			const data = signUpBody.parse({
+				...value,
+				legal: hasDocuments && terms && privacy ? { termsDocumentId: terms.id, privacyDocumentId: privacy.id } : undefined,
+			});
 
 			await signUp({ data });
 			await requestEmailVerification({ data: { email: data.email } });
@@ -68,6 +82,7 @@ export function SignUpForm() {
 						</Field>
 					)}
 				</form.AppField>
+				{!!hasDocuments && <LegalConsentCheckbox checked={acceptedLegal} onCheckedChange={setAcceptedLegal} />}
 				<Form.error />
 				<Form.submitButton>{m.auth_create_account()}</Form.submitButton>
 				<p className="text-muted-foreground text-center text-sm">

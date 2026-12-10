@@ -46,6 +46,12 @@ export const auth = betterAuth({
 				// A client can never choose its own role.
 				input: false,
 			},
+			// `active`, `marked_for_deletion` or `deleted`: only an active account has a session (see `delete-account`).
+			status: {
+				type: "string",
+				defaultValue: "active",
+				input: false,
+			},
 		},
 	},
 	plugins: [

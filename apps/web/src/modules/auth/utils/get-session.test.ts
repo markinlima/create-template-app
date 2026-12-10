@@ -16,12 +16,14 @@ const user = {
 	role: "user",
 };
 
+const legal = { accepted: true, enforced: false, pending: [], upcoming: [] };
+
 describe("getSession", () => {
 	it("returns the user of the cached session", async () => {
 		const queryClient = new QueryClient();
-		setSessionData({ queryClient, session: { user, session: { id: "s1", expiresAt: "2030-01-01T00:00:00.000Z" } } });
+		setSessionData({ queryClient, session: { user, session: { id: "s1", expiresAt: "2030-01-01T00:00:00.000Z" }, legal } });
 
-		expect(await getSession(queryClient)).toEqual({ user });
+		expect(await getSession(queryClient)).toEqual({ user, legal });
 	});
 
 	it("returns null when the cached session is anonymous", async () => {

@@ -19,6 +19,16 @@ The domain of the project (posts, chats, payments...) is not here: a new domain 
 | Lint / format  | [Biome](https://biomejs.dev/)                                                                                        |
 | Tests          | Bun's test runner, against a real Postgres for the e2e tests                                                         |
 
+## Docs
+
+- [docs/legal.md](docs/legal.md) — legal documents, the acceptance and the legal status of the session.
+- [docs/account-deletion.md](docs/account-deletion.md) — the deletion of an account: the e-mail code, the grace period and the anonymization.
+- [docs/email.md](docs/email.md) — how e-mail is sent: SMTP, console mode and the startup check.
+- [docs/cache.md](docs/cache.md) — the Redis cache.
+- [docs/alerts.md](docs/alerts.md) — the alerts: drafts, scheduling, publishing several at once, duration and how to add a content type.
+- [docs/i18n.md](docs/i18n.md) — the language of a request, the messages of the API and how to add a text.
+- [docs/privacy.md](docs/privacy.md) — the privacy consent history of a user and how the session carries the latest answer.
+
 ## Rules
 
 Shared with the queue workers. Read them before the change they cover:
@@ -100,6 +110,7 @@ Better Auth keeps the sessions in the database: the browser holds an httpOnly co
 - **Sign-up** with an e-mail already taken also answers 201, as a new account would: Better Auth doesn't reveal which e-mails are registered. Nothing is stored twice.
 - **Sign-out** ends the session on the server and expires the cookie.
 - **Get session** answers `{ session: null }` for an anonymous request, and works with an unverified e-mail.
+- **Legal documents** (terms of use and privacy policy) are versioned in the database, published by routes and accepted per user; the session says what is pending. **An account is deleted in two steps** (`request-account-deletion`, then `delete-account` with the e-mailed code): it waits out a grace period, signing in cancels it, and then it is anonymized. See [docs/legal.md](docs/legal.md) and [docs/account-deletion.md](docs/account-deletion.md).
 - Passwords are hashed with bcrypt (`Bun.password`). The `role` can't be chosen by the client (`input: false`).
 - A session lasts 30 days. A password reset ends all of the account's sessions.
 

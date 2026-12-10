@@ -1,4 +1,12 @@
-import { errorModel, healthModel, sessionModel, userModel } from "../models";
+import {
+  errorModel,
+  healthModel,
+  legalDocumentModel,
+  legalDocumentSummaryModel,
+  legalStatusModel,
+  sessionModel,
+  userModel,
+} from "../models";
 
 /**
  * Every named model, for `app.model(...)`: a route refers to `"ErrorModel"` by name in its `response`, and Elysia resolves it here.
@@ -8,6 +16,9 @@ import { errorModel, healthModel, sessionModel, userModel } from "../models";
 const models = {
   ErrorModel: errorModel,
   HealthModel: healthModel,
+  LegalDocumentModel: legalDocumentModel,
+  LegalDocumentSummaryModel: legalDocumentSummaryModel,
+  LegalStatusModel: legalStatusModel,
   SessionModel: sessionModel,
   UserModel: userModel,
 };

@@ -11,6 +11,8 @@
 		"db:generate": "bun run --cwd ../../packages/backend/db generate",
 		"db:migrate": "bun run --cwd ../../packages/backend/db migrate",
 		"db:studio": "bun run --cwd ../../packages/backend/db studio",
+		"--- UTILS ---": "",
+		"legal:seed": "bun run --env-file=.env scripts/seed-legal-documents.ts",
 		"--- LINTING ---": "",
 		"lint": "bun run ts:check && biome check",
 		"lint:fix": "biome check --write",

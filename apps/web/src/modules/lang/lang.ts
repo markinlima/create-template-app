@@ -4,6 +4,7 @@ import { authMessages } from "./messages/auth.ts";
 import { commonMessages } from "./messages/common.ts";
 import { landingMessages } from "./messages/landing.ts";
 import { languagesMessages } from "./messages/languages.ts";
+import { legalMessages } from "./messages/legal.ts";
 import { settingsMessages } from "./messages/settings.ts";
 import { statusMessages } from "./messages/status.ts";
 
@@ -15,6 +16,7 @@ export const lang = defineLang({
 			...commonMessages["pt-BR"],
 			...landingMessages["pt-BR"],
 			...languagesMessages["pt-BR"],
+			...legalMessages["pt-BR"],
 			...settingsMessages["pt-BR"],
 			...statusMessages["pt-BR"],
 		},
@@ -23,6 +25,7 @@ export const lang = defineLang({
 			...commonMessages.en,
 			...landingMessages.en,
 			...languagesMessages.en,
+			...legalMessages.en,
 			...settingsMessages.en,
 			...statusMessages.en,
 		},

@@ -6,7 +6,7 @@ import type { AppAbility, DefineAbilityForProps } from "./abilities";
  * Adds the permissions of a user, by role.
  *
  * @remarks
- * EXAMPLE: the `admin` and `user` rules below are a demo. Replace them with the
+ * EXAMPLE: the `admin`, `manager` and `user` rules below are a demo. Replace them with the
  * project's own roles, after asking the user: permissions are business rules.
  *
  * @param props - The user the abilities are built for.
@@ -22,6 +22,12 @@ export function definePermissions(
 
   if (user.role === "admin") {
     can("manage", "all");
+    return;
+  }
+
+  // EXAMPLE: a manager keeps the legal documents and the alerts (drafts, edits, publishing) but can't delete them: that is the admin's.
+  if (user.role === "manager") {
+    can(["read", "create", "update"], "LegalDocument");
     return;
   }
 
