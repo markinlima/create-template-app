@@ -2,4 +2,4 @@
 set -euo pipefail
 
 apt-get update -y
-apt-get install -y --no-install-recommends ffmpeg
+apt-get install -y --no-install-recommends ffmpeg wl-clipboard

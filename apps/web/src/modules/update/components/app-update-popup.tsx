@@ -1,3 +1,4 @@
+import { m } from "@/gen/i18n/paraglide/messages";
 import { useHasNewUpdate } from "@/lib/update/update";
 
 /**
@@ -14,17 +15,17 @@ export function AppUpdatePopup() {
 	return (
 		<aside
 			role="alert"
-			aria-label="Atualização disponível"
+			aria-label={m.status_update_label()}
 			className="bg-card text-card-foreground fixed right-4 bottom-4 z-50 flex max-w-sm flex-col gap-3 rounded-xl border p-4 shadow-lg"
 		>
-			<p className="font-semibold">Nova versão disponível</p>
-			<p className="text-sm">FIXME: texto de exemplo. Atualize a página para usar a versão mais recente.</p>
+			<p className="font-semibold">{m.status_update_title()}</p>
+			<p className="text-sm">{m.status_update_text()}</p>
 			<button
 				type="button"
 				className="bg-primary text-primary-foreground rounded-md px-4 py-2 font-semibold"
 				onClick={() => window.location.reload()}
 			>
-				Atualizar
+				{m.status_update_button()}
 			</button>
 		</aside>
 	);

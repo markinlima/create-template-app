@@ -5,6 +5,7 @@ import { Field, Form } from "@web/form";
 
 import { routes } from "@/core/routes";
 import { useSignIn } from "@/gen/api/hooks/useSignIn";
+import { m } from "@/gen/i18n/paraglide/messages";
 import { useAppForm } from "@/modules/form/lib/app-form";
 
 interface LoginFormProps {
@@ -39,8 +40,8 @@ export function LoginForm({ redirectUrl }: LoginFormProps) {
 				<form.AppField name="emailOrUsername">
 					{(field) => (
 						<Field>
-							<Field.label>E-mail ou nome de usuário:</Field.label>
-							<field.TextField placeholder="voce@exemplo.com" autoComplete="username" />
+							<Field.label>{m.auth_email_or_username_label()}</Field.label>
+							<field.TextField placeholder={m.auth_email_placeholder()} autoComplete="username" />
 							<Field.error />
 						</Field>
 					)}
@@ -48,18 +49,18 @@ export function LoginForm({ redirectUrl }: LoginFormProps) {
 				<form.AppField name="password">
 					{(field) => (
 						<Field>
-							<Field.label>Senha:</Field.label>
+							<Field.label>{m.auth_password_label()}</Field.label>
 							<field.PasswordField autoComplete="current-password" />
 							<Field.error />
 						</Field>
 					)}
 				</form.AppField>
 				<Form.error />
-				<Form.submitButton>Entrar</Form.submitButton>
+				<Form.submitButton>{m.auth_sign_in()}</Form.submitButton>
 				<p className="text-muted-foreground text-center text-sm">
-					Não tem conta?{" "}
+					{m.auth_no_account()}{" "}
 					<Link to={routes.SIGN_UP_URL} className="text-foreground underline">
-						Criar conta
+						{m.auth_create_account()}
 					</Link>
 				</p>
 			</Form>

@@ -1,5 +1,6 @@
 import { m } from "@/gen/i18n/paraglide/messages";
 import { LanguageSetting } from "@/modules/lang/components/language-setting";
+import { PrivacySettingsSwitches } from "@/modules/privacy/components/privacy-settings-switches";
 import { ReducedMotionSetting } from "@/modules/settings/components/reduced-motion-setting";
 
 /**
@@ -14,6 +15,8 @@ export function SettingsPage() {
 				<ReducedMotionSetting />
 				<LanguageSetting />
 			</div>
+			<h2 className="text-xl font-bold">{m.privacy_settings_title()}</h2>
+			<PrivacySettingsSwitches />
 		</section>
 	);
 }

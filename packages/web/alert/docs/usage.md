@@ -24,9 +24,7 @@ the list:
 ```tsx
 import { AlertCenter } from "@web/alert";
 
-import { alerts } from "@/core/alerts";
-
-<AlertCenter alerts={alerts} seenStorageKey="alerts-seen" />;
+<AlertCenter alerts={alerts} seenStorageKey={`alerts-seen:${user.id}`} />;
 ```
 
 The app's list is an array of `AlertItem`s:
@@ -57,6 +55,8 @@ export const alerts: AlertItem[] = [
 | `onSeen`            | `(alert) => void`                               | Called when an alert is seen, to tell the API.                                                            |
 
 ## Content
+
+An alert is `{ id, content, endsAt? }`. With `endsAt` (an ISO date) the alert is left out once that moment passes, even if it is still in the list, so a tab left open for days doesn't show a notice that is over. Without it the alert never expires.
 
 A content has these fields, for every kind:
 

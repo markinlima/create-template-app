@@ -13,10 +13,10 @@ An app that uses it declares both packages, the shared one and the compiler used
 
 ## Exports
 
-| Import path         | What it provides                                                                                                                                                                            |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@shared/lang`      | `baseLocale`, `locales`, `Locale`, `defineLang`, `getParaglideOptions`, `createInlangSettings`, and the types `LangOptions`, `LangConfig`, `LocalesMessages`, `Messages`, `LocaleStrategy`. |
-| `@shared/lang/node` | `generateLang`, `findMessageProblems`. For scripts and tests only; they write files and use the compiler.                                                                                   |
+| Import path         | What it provides                                                                                                                                                                                                                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@shared/lang`      | `baseLocale`, `locales`, `Locale`, `localeCookieName`, `resolveLocale` (any value → a supported locale, `en` when it is not one), `defineLang`, `getParaglideOptions`, `createInlangSettings`, and the types `LangOptions`, `LangConfig`, `LocalesMessages`, `Messages`, `LocaleStrategy`. |
+| `@shared/lang/node` | `generateLang`, `findMessageProblems`. For scripts and tests only; they write files and use the compiler.                                                                                                                                                                                  |
 
 ## Describe the app
 
@@ -36,7 +36,7 @@ export const lang = defineLang({
 
 - `output` is the folder, from the root of the app, where everything is generated. It loses a trailing slash.
 - `locales` is typed: every supported locale is required, and every locale must have the same keys as the base locale.
-- `strategy` is optional. Its default is `["localStorage", "preferredLanguage", "baseLocale"]`.
+- `strategy` is optional. Its default is `["cookie", "preferredLanguage", "baseLocale"]`. The cookie is `localeCookieName`, which the API reads too. `cookieDomain` is optional: set it when the API is on another subdomain.
 
 To join several areas, spread them inside `locales`:
 

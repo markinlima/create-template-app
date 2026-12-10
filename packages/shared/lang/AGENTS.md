@@ -18,7 +18,7 @@ Run from `packages/shared/lang`: `bun run test` and `bun run lint`.
 
 - **Never put an app's texts here.** They live in the app, next to the code that shows them.
 - Changing `locales` is a decision for the user: it makes every app translate something. Ask before changing it.
-- Keys are `snake_case`, grouped by a prefix that names the area. Texts of the base locale are pt-BR.
+- Keys are `snake_case`, grouped by a prefix that names the area. The base locale is `en`: its keys define the keys of every locale, and it is the fallback of the browser and of the API. User-facing texts still need a pt-BR version.
 - Keep the `./node` entry for scripts and tests only: it writes files and runs the compiler.
 
 ## Docs

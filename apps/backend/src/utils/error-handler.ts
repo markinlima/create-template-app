@@ -4,15 +4,18 @@ import { type ErrorHandler, NotFoundError, ValidationError } from "elysia";
 import { type ErrorModelInput, errorModel } from "@shared/routes/models";
 
 import { AppError } from "@/errors/app-error";
-import { pt } from "@/lang/pt";
+import { isMessageKey, translate } from "@/lang/translate";
 import { Sentry } from "@/lib/sentry";
+import { getRequestLocale } from "@/utils/locale/get-request-locale";
 
 /**
  * The one place errors become responses: every route answers with the `ErrorModel` shape, whatever raised the error.
  * Server errors (5xx) are logged with their stack and reported to Sentry (when a DSN is set); the client only gets the generic message.
  */
 export function errorHandler(): ErrorHandler {
-	return ({ error, status }) => {
+	return ({ error, status, request }) => {
+		const locale = getRequestLocale(request.headers);
+
 		function send({ statusCode, ...props }: ErrorModelInput) {
 			if (statusCode >= 500) {
 				console.error(error);
@@ -33,7 +36,7 @@ export function errorHandler(): ErrorHandler {
 
 		if (error instanceof ValidationError) {
 			return send({
-				message: "Dados inválidos.",
+				message: translate("error_invalid_data", { locale }),
 				statusCode: 400,
 				retryable: false,
 				errors: error.messageValue?.message,
@@ -44,7 +47,7 @@ export function errorHandler(): ErrorHandler {
 			const code = error.body?.code;
 
 			return send({
-				message: code && code in pt ? pt[code as keyof typeof pt] : error.message,
+				message: code && isMessageKey(code) ? translate(code, { locale }) : error.message,
 				statusCode: error.statusCode,
 				retryable: error.statusCode >= 500,
 			});
@@ -52,14 +55,14 @@ export function errorHandler(): ErrorHandler {
 
 		if (error instanceof NotFoundError) {
 			return send({
-				message: "Não encontrado.",
+				message: translate("error_not_found", { locale }),
 				statusCode: 404,
 				retryable: false,
 			});
 		}
 
 		return send({
-			message: "Ocorreu um erro interno. Tente novamente mais tarde.",
+			message: translate("error_internal", { locale }),
 			statusCode: 500,
 			retryable: true,
 		});

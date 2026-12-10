@@ -1,6 +1,16 @@
-// FIXME: Placeholder texts. Replace them with the copy of the project.
-export const loadingPhrases = ["Carregando...", "Quase lá...", "Preparando tudo para você..."];
+import { m } from "@/gen/i18n/paraglide/messages";
 
-export const errorTitles = ["Algo deu errado", "Ops, tivemos um problema"];
+/** The texts of the splash screen, read when it renders so they follow the locale. */
+export function getLoadingPhrases() {
+	return [m.status_loading_1(), m.status_loading_2(), m.status_loading_3()];
+}
 
-export const errorPhrases = ["Não foi possível concluir o que você pediu. Tente novamente em instantes."];
+/** The titles an error screen may show when none is given. */
+export function getErrorTitles() {
+	return [m.status_error_title_1(), m.status_error_title_2()];
+}
+
+/** The descriptions an error screen may show when none is given. */
+export function getErrorPhrases() {
+	return [m.status_error_text()];
+}

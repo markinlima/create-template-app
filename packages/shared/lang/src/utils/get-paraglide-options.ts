@@ -1,3 +1,4 @@
+import { localeCookieName } from "../constants/locales";
 import type { LangConfig } from "../types/lang-options";
 
 /**
@@ -6,11 +7,17 @@ import type { LangConfig } from "../types/lang-options";
  *
  * @param config - What `defineLang` returned.
  */
-export function getParaglideOptions({ output, strategy }: LangConfig) {
+export function getParaglideOptions({
+  output,
+  strategy,
+  cookieDomain,
+}: LangConfig) {
   return {
     project: `${output}/project/project.inlang`,
     outdir: `${output}/paraglide`,
     strategy,
+    cookieName: localeCookieName,
+    ...(cookieDomain ? { cookieDomain } : {}),
     emitTsDeclarations: true,
   };
 }

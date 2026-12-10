@@ -103,4 +103,27 @@ describe("getPendingAlerts", () => {
       ),
     ).toEqual(["a", "c"]);
   });
+
+  it("skips an alert whose end has passed, and keeps one that has no end or ends later", () => {
+    const now = new Date("2030-01-10T12:00:00.000Z");
+    const alerts: AlertItem<AlertContentBase>[] = [
+      { ...makeAlert("ended"), endsAt: "2030-01-10T11:59:59.000Z" },
+      { ...makeAlert("ends-now"), endsAt: "2030-01-10T12:00:00.000Z" },
+      { ...makeAlert("later"), endsAt: "2030-01-10T12:00:01.000Z" },
+      makeAlert("no-end"),
+    ];
+
+    expect(ids(getPendingAlerts({ alerts, seenIds: new Set(), now }))).toEqual([
+      "later",
+      "no-end",
+    ]);
+  });
+
+  it("ignores an end that is not a valid date", () => {
+    const alerts = [{ ...makeAlert("odd"), endsAt: "not a date" }];
+
+    expect(ids(getPendingAlerts({ alerts, seenIds: new Set() }))).toEqual([
+      "odd",
+    ]);
+  });
 });

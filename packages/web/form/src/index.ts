@@ -4,6 +4,10 @@ export { ColorPickerField } from "./components/fields/color-picker-field";
 export { CropImageField } from "./components/fields/crop-image-field";
 export { CropImageFieldProvider } from "./components/fields/crop-image-field/context/crop-image-context";
 export { useCropImageFieldContext } from "./components/fields/crop-image-field/hooks/use-crop-image-field-context";
+export {
+  DatePickerField,
+  type DatePickerFieldProps,
+} from "./components/fields/date-picker-field";
 export { NumberField } from "./components/fields/number-field";
 export { OTPField } from "./components/fields/otp-field";
 export { PasswordField } from "./components/fields/password-field";

@@ -10,7 +10,7 @@
 
 ## Recommended configuration
 
-- Keep the base locale (`pt-BR`) as the source of the keys. Write the keys there first, then translate.
+- Keep the base locale (`en`) as the source of the keys. Write the keys there first, then translate.
 - Use `snake_case` keys, grouped by a prefix that names the area (`settings_title` in the settings file, `language_english` in the languages file).
 - Keep the default strategy unless the app has a reason to change it. It remembers the choice of the user, then uses the
   browser language, then the base locale.

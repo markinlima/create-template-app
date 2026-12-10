@@ -7,6 +7,7 @@ export function corsPlugin() {
 		origin: env.CORS_ORIGIN,
 		methods: ["GET", "POST", "OPTIONS", "PUT", "DELETE", "PATCH"],
 		credentials: true,
-		allowedHeaders: ["content-type", "authorization"],
+		// NOTE: the x-* headers are the ones the web client sends on every request (see its axios setup); a preflight without them fails
+		allowedHeaders: ["content-type", "authorization", "x-app-version", "x-device-platform", "x-platform-version", "x-api-version"],
 	});
 }

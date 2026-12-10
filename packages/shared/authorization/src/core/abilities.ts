@@ -31,6 +31,8 @@ export type ExamplePost = z.infer<typeof examplePost>;
  */
 export type AppSubject =
   | "all"
+  | "Alert"
+  | "LegalDocument"
   | "ExamplePost"
   | (ExamplePost & ForcedSubject<"ExamplePost">);
 

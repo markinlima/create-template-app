@@ -19,10 +19,21 @@ The domain of the project (posts, chats, payments...) is not here: a new domain 
 | Lint / format  | [Biome](https://biomejs.dev/)                                                                                        |
 | Tests          | Bun's test runner, against a real Postgres for the e2e tests                                                         |
 
+## Docs
+
+- [docs/legal.md](docs/legal.md) — legal documents, the acceptance and the legal status of the session.
+- [docs/account-deletion.md](docs/account-deletion.md) — the deletion of an account: the e-mail code, the grace period and the anonymization.
+- [docs/email.md](docs/email.md) — how e-mail is sent: SMTP, console mode and the startup check.
+- [docs/cache.md](docs/cache.md) — the Redis cache.
+- [docs/alerts.md](docs/alerts.md) — the alerts: drafts, scheduling, publishing several at once, duration and how to add a content type.
+- [docs/i18n.md](docs/i18n.md) — the language of a request, the messages of the API and how to add a text.
+- [docs/privacy.md](docs/privacy.md) — the privacy consent history of a user and how the session carries the latest answer.
+
 ## Rules
 
 Shared with the queue workers. Read them before the change they cover:
 
+- [`dont-repeat-yourself.md`](../../.agents/rules/backend/dont-repeat-yourself.md) — one business rule, one route: never serve two rules with one route, handler or contract.
 - [`streaming-large-payloads.md`](../../.agents/rules/backend/streaming-large-payloads.md) — never buffer an unbounded upload or download in memory.
 
 ## Useful scripts
@@ -31,8 +42,8 @@ Run from `apps/backend`:
 
 - `bun run dev`: the dev server, with reload.
 - `bun run start`: the server in production mode.
-- `bun run test:unit`: the unit tests (error handler, plugins); no database needed.
-- `bun run test:e2e`: the e2e tests (auth and the OpenAPI document); needs the database of `.env.test` migrated.
+- `bun run test:unit`: the unit tests (error handler, plugins, cache, e-mail mode); no database or Redis needed.
+- `bun run test:e2e`: the e2e tests (auth and the OpenAPI document); needs the Postgres and the Redis of `.env.test`, with the migrations applied.
 - `bun run test:all`: both.
 - `bun run db:generate -- <name>`: a new migration after a change in `packages/backend/db/src/schema`.
 - `bun run db:migrate`: applies the pending migrations.
@@ -42,14 +53,14 @@ Run from `apps/backend`:
 ## Running it locally
 
 ```bash
-docker compose up -d                    # Postgres 18 on localhost:5432 (user and database: app)
-cp .env.example .env                    # fill BETTER_AUTH_SECRET (at least 32 characters)
+docker compose up -d                    # the services: Postgres 18 (user and database: app) and Redis
+cp .env.example .env                    # fill BETTER_AUTH_SECRET (at least 32 characters); the e-mail settings can stay empty (console mode)
 bun run db:migrate                      # or RUN_MIGRATIONS=true, applied at start
 bun run test:all                        # the suites run against the app_test database
 bun run dev
 ```
 
-`.env.test` is committed on purpose: it has test values only, for the Postgres of `docker-compose.yml`. Bun loads it when `NODE_ENV=test`. In the test environment the e-mail verification code is always `123456`.
+`.env.test` is committed on purpose: it has test values only, for the Postgres and the Redis of the compose services. Bun loads it when `NODE_ENV=test`. In the test environment the e-mail verification code is always `123456`.
 
 ## Project structure (`src/`)
 
@@ -62,7 +73,11 @@ bun run dev
   - `model-plugin.ts`: registers the named models (`"ErrorModel"`...) on a route, so its `response` can refer to them by name.
   - `auth-plugin.ts`: reads the session through Better Auth and puts `session` in the handler. It answers 401 without a session, and with `auth.email_not_verified` when the e-mail isn't verified (both can be turned off per route).
 - **`http/routes/<domain>/`**: one file per operation, named `<verb>-<resource>.ts` after its `operationId`, and a `routes.ts` that groups the domain. `http/routes/routes.ts` joins the domains.
-- **`lib/`**: the external libs' configuration. `auth.ts` is Better Auth; `email.ts` is the placeholder for the e-mail provider.
+- **`cron/`**: the scheduled jobs (`createCronjob` in `utils/`), one file each, listed in `jobs.ts` and registered by `server.ts` with the `cron` plugin of Elysia.
+- **`services/`**: logic that reads or writes the database and is used by more than one route (`legal/`, `accounts/`).
+- **`constants/`**: the periods and limits (`legal.ts`, `accounts.ts`) and the example legal texts.
+- **`test/`**: helpers of the e2e specs (accounts, calls, the legal reset).
+- **`lib/`**: the external libs' configuration: Better Auth, the e-mail (`email/`), Redis (`redis.ts`) and the cache over it (`cache.ts`). `auth.ts` is Better Auth; `email.ts` is the placeholder for the e-mail provider.
 - **`mappers/`**: the database row → public model. A route never returns a row: it goes through a mapper, so an internal column (a hash, a flag) can't leak.
 - **`errors/`**: the errors the app raises on purpose (`AppError` and the HTTP ones). Throwing one stops the flow, and `utils/error-handler.ts` turns it into the response.
 - **`utils/`**: the error handler, the default responses and `noResponse()` for the 204 routes.
@@ -99,6 +114,7 @@ Better Auth keeps the sessions in the database: the browser holds an httpOnly co
 - **Sign-up** with an e-mail already taken also answers 201, as a new account would: Better Auth doesn't reveal which e-mails are registered. Nothing is stored twice.
 - **Sign-out** ends the session on the server and expires the cookie.
 - **Get session** answers `{ session: null }` for an anonymous request, and works with an unverified e-mail.
+- **Legal documents** (terms of use and privacy policy) are versioned in the database, published by routes and accepted per user; the session says what is pending. **An account is deleted in two steps** (`request-account-deletion`, then `delete-account` with the e-mailed code): it waits out a grace period, signing in cancels it, and then it is anonymized. See [docs/legal.md](docs/legal.md) and [docs/account-deletion.md](docs/account-deletion.md).
 - Passwords are hashed with bcrypt (`Bun.password`). The `role` can't be chosen by the client (`input: false`).
 - A session lasts 30 days. A password reset ends all of the account's sessions.
 
@@ -134,8 +150,9 @@ A real API built on this base has more, and the template leaves it out on purpos
 - Row-level security in Postgres. (Authorization by role and ability is in: see Permissions.)
 - Audit logs in the transaction of each change.
 - Observability (Sentry and OpenTelemetry), rate limiting, and the Redis backoff of the sign-in.
-- Password reset, e-mail change and account deletion (the Better Auth endpoints exist; the routes don't).
-- Queues, cron jobs, server-sent events and webhooks.
+- Password reset and e-mail change (the Better Auth endpoints exist; the routes don't).
+- The e-mail that tells users a new legal version was published (needs a queue).
+- Queues, server-sent events and webhooks.
 
 ## Placeholders
 

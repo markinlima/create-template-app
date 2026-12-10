@@ -2,6 +2,8 @@ import { isAxiosError } from "axios";
 
 import { toast } from "@web/toast";
 
+import { m } from "@/gen/i18n/paraglide/messages";
+
 const NON_TOAST_ERROR_STATUSES = [401, 403, 404, 422];
 
 export function toastErrorHandler(error: Error) {
@@ -9,14 +11,14 @@ export function toastErrorHandler(error: Error) {
 		return;
 	}
 
-	const errorMessage = error.response?.data.message ?? "Ocorreu um erro inesperado. Tente novamente.";
+	const errorMessage = error.response?.data.message ?? m.common_unexpected_error();
 	const status = error.response?.status ?? 500;
 
 	if (NON_TOAST_ERROR_STATUSES.includes(status)) {
 		return;
 	}
 
-	const title = `Erro ${status}`;
+	const title = m.common_error_status({ status });
 
 	toast.error({ title, description: errorMessage });
 }

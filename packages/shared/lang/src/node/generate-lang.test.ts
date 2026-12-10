@@ -18,7 +18,7 @@ describe("generateLang", () => {
     dir = await mkdtemp(path.join(tmpdir(), "i18n-"));
     const config = defineLang({
       output: "gen/i18n",
-      locales: { "pt-BR": { title: "Oi" }, en: { title: "Hi" } },
+      locales: { en: { title: "Hi" }, "pt-BR": { title: "Oi" } },
     });
 
     await generateLang(config, { cwd: dir });
@@ -40,7 +40,7 @@ describe("generateLang", () => {
       "utf8",
     );
 
-    expect(settings.locales).toEqual(["pt-BR", "en"]);
+    expect(settings.locales).toEqual(["en", "pt-BR"]);
     expect(settings.modules[0]).toMatch(/plugin-message-format/);
     expect(en.title).toBe("Hi");
     expect(messages).toContain("messages/_index.js");
@@ -57,15 +57,15 @@ describe("generateLang", () => {
     const config = defineLang({
       output: "gen/i18n",
       // @ts-expect-error: the keys differ, to prove the check also runs without the types
-      locales: { "pt-BR": { title: "Oi" }, en: {} },
+      locales: { en: { title: "Hi" }, "pt-BR": {} },
     });
 
     await expect(generateLang(config, { cwd: dir })).rejects.toThrow(
-      "en: missing the key title",
+      "pt-BR: missing the key title",
     );
     expect(
       await Bun.file(
-        path.join(dir, "gen/i18n/project/messages/en.json"),
+        path.join(dir, "gen/i18n/project/messages/pt-BR.json"),
       ).exists(),
     ).toBe(false);
   });

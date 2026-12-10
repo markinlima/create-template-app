@@ -46,6 +46,10 @@ export function authPlugin<Required extends boolean = true>({
 				return { session: null } satisfies AuthPluginResult<false> as AuthPluginResult<Required>;
 			}
 
+			if (result.user.status !== "active") {
+				throw new UnauthorizedError("Esta conta foi excluída ou está marcada para exclusão.", { code: "auth.account_not_active" });
+			}
+
 			if (requireEmailVerification && !result.user.emailVerified) {
 				throw new UnauthorizedError("Você precisa verificar o seu e-mail para acessar este recurso.", {
 					code: "auth.email_not_verified",

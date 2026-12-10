@@ -5,37 +5,37 @@ import { findMessageProblems } from "./find-message-problems";
 describe("findMessageProblems", () => {
   it("finds nothing when every locale has the same keys", () => {
     expect(
-      findMessageProblems({ locales: { "pt-BR": { a: "A" }, en: { a: "A" } } }),
+      findMessageProblems({ locales: { en: { a: "A" }, "pt-BR": { a: "A" } } }),
     ).toEqual([]);
   });
 
   it("reports a supported locale that is missing", () => {
-    expect(findMessageProblems({ locales: { "pt-BR": { a: "A" } } })).toEqual([
-      "en: the locale is missing",
+    expect(findMessageProblems({ locales: { en: { a: "A" } } })).toEqual([
+      "pt-BR: the locale is missing",
     ]);
   });
 
   it("reports a key that the base locale has and another locale lacks, and the reverse", () => {
     expect(
       findMessageProblems({
-        locales: { "pt-BR": { a: "A", b: "B" }, en: { a: "A", c: "C" } },
+        locales: { en: { a: "A", b: "B" }, "pt-BR": { a: "A", c: "C" } },
       }),
     ).toEqual([
-      "en: missing the key b",
-      "en: has the key c, which pt-BR does not",
+      "pt-BR: missing the key b",
+      "pt-BR: has the key c, which en does not",
     ]);
   });
 
   it("reports an empty message", () => {
     expect(
-      findMessageProblems({ locales: { "pt-BR": { a: "A" }, en: { a: " " } } }),
-    ).toEqual(["en: the message a is empty"]);
+      findMessageProblems({ locales: { en: { a: "A" }, "pt-BR": { a: " " } } }),
+    ).toEqual(["pt-BR: the message a is empty"]);
   });
 
   it("reports a locale that is not supported", () => {
     expect(
       findMessageProblems({
-        locales: { "pt-BR": { a: "A" }, en: { a: "A" }, fr: { a: "A" } },
+        locales: { en: { a: "A" }, "pt-BR": { a: "A" }, fr: { a: "A" } },
       }),
     ).toEqual(["fr: not a supported locale"]);
   });

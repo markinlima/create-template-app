@@ -4,6 +4,7 @@ import { Button } from "@web/ui/button";
 
 import { AppLogo } from "@/components/brand/app-logo";
 import { routes } from "@/core/routes";
+import { m } from "@/gen/i18n/paraglide/messages";
 
 export function LandingHeader() {
 	return (
@@ -16,10 +17,10 @@ export function LandingHeader() {
 			</Link>
 			<nav className="flex items-center gap-2">
 				<Link to="/about-us">
-					<Button variant="ghost">Sobre</Button>
+					<Button variant="ghost">{m.landing_about_title()}</Button>
 				</Link>
 				<Link to={routes.LOGIN_URL}>
-					<Button>Entrar</Button>
+					<Button>{m.auth_sign_in()}</Button>
 				</Link>
 			</nav>
 		</header>

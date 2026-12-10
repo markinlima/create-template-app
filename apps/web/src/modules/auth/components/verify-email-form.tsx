@@ -8,6 +8,7 @@ import { Button } from "@web/ui/button";
 import { routes } from "@/core/routes";
 import { useRequestEmailVerification } from "@/gen/api/hooks/useRequestEmailVerification";
 import { useVerifyEmail } from "@/gen/api/hooks/useVerifyEmail";
+import { m } from "@/gen/i18n/paraglide/messages";
 import { useAppForm } from "@/modules/form/lib/app-form";
 
 interface VerifyEmailFormProps {
@@ -28,7 +29,7 @@ export function VerifyEmailForm({ email }: VerifyEmailFormProps) {
 		onSubmit: async ({ value }) => {
 			await verifyEmail({ data: { email, otp: otpSchema.parse(value).otp } });
 
-			toast.success({ title: "E-mail verificado", description: "Sua conta está pronta." });
+			toast.success({ title: m.auth_email_verified_title(), description: m.auth_email_verified_description() });
 			// NOTE: the private area sends a signed-out user to the login, and lets a signed-in one in
 			await navigate({ to: routes.DEFAULT_AUTHENTICATED_URL });
 		},
@@ -36,7 +37,7 @@ export function VerifyEmailForm({ email }: VerifyEmailFormProps) {
 
 	async function resend() {
 		await requestEmailVerification({ data: { email } });
-		toast.success({ title: "Código enviado", description: `Enviamos um novo código para ${email}.` });
+		toast.success({ title: m.auth_code_sent_title(), description: m.auth_code_sent_description({ email }) });
 	}
 
 	return (
@@ -45,16 +46,16 @@ export function VerifyEmailForm({ email }: VerifyEmailFormProps) {
 				<form.AppField name="otp">
 					{(field) => (
 						<Field>
-							<Field.label>Código de 6 dígitos:</Field.label>
+							<Field.label>{m.auth_otp_label()}</Field.label>
 							<field.ConfirmCodeField autoComplete="one-time-code" />
 							<Field.error />
 						</Field>
 					)}
 				</form.AppField>
 				<Form.error />
-				<Form.submitButton>Verificar</Form.submitButton>
+				<Form.submitButton>{m.auth_verify()}</Form.submitButton>
 				<Button type="button" variant="ghost" className="w-full" disabled={isResending} onClick={resend}>
-					Enviar um novo código
+					{m.auth_resend_code()}
 				</Button>
 			</Form>
 		</form.AppForm>

@@ -37,8 +37,19 @@ describe("errorHandler", () => {
 		const body = (await response.json()) as Record<string, unknown>;
 
 		expect(response.status).toBe(500);
-		expect(body.message).toBe("Ocorreu um erro interno. Tente novamente mais tarde.");
+		expect(body.message).toBe("Something went wrong. Please try again later.");
 		expect(JSON.stringify(body)).not.toContain("secret detail");
+	});
+
+	it("answers in the language of the cookie of the web app, and in english for an unknown one", async () => {
+		async function messageFor(cookie: string) {
+			const response = await app.handle(new Request("http://localhost/unexpected", { headers: { cookie } }));
+
+			return ((await response.json()) as Record<string, unknown>).message;
+		}
+
+		expect(await messageFor("PARAGLIDE_LOCALE=pt-BR")).toBe("Ocorreu um erro interno. Tente novamente mais tarde.");
+		expect(await messageFor("PARAGLIDE_LOCALE=fr")).toBe("Something went wrong. Please try again later.");
 	});
 
 	it("answers a missing route with a 404 in the same shape", async () => {
