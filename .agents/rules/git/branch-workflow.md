@@ -74,6 +74,39 @@ per-project format are in [releases.md](./releases.md).
   the process, not something a feature branch's PR does directly.
 - A `hotfix` branch is the only case allowed to skip part of this flow.
 
+## Delete a branch once it is done
+
+A branch lives only until its work lands. When it has been merged into another
+branch (normally the pull request into `dev`, or a hotfix into its trunk), delete
+it, **local and remote**, so the branch list only shows work still open and nobody
+has to guess which branches were already merged.
+
+- **When**: right after the pull request is merged, or after a manual merge into
+  another branch. A branch whose PR was closed without merging is not "done":
+  ask the user before deleting it.
+- **Prove it was merged first.** A squash or rebase merge leaves no merge commit,
+  so `git branch --merged` does not see it. The proof is the PR state
+  (`gh pr view <branch> --json state,mergedAt`), or, for a manual merge,
+  `git branch --merged <target>`. Never delete on a hunch.
+- **How**:
+  1. Leave the branch (`git switch dev && git pull`) and `git fetch --prune`.
+  2. Local: `git branch -d <branch>`. If git refuses only because the merge was a
+     squash or a rebase and the PR is merged, `git branch -D <branch>` is
+     allowed. Any other refusal means there is unmerged work: stop and ask.
+  3. Remote: `git push origin --delete <branch>`, unless GitHub already deleted it
+     when the PR merged. The recommended setting is "Automatically delete head
+     branches" on the repository (`gh repo edit --delete-branch-on-merge`), which
+     only covers the remote side; the local branch still needs step 2.
+- **Cleaning up what already piled up**: list the candidates
+  (`gh pr list --state merged --json headRefName,number` and
+  `git branch --merged origin/dev`), cross-check each branch with its PR, show the
+  user the list of what will be deleted and what is kept, and delete only the ones
+  proven merged. Keep any branch with an open PR or commits that exist nowhere else.
+- **As an AI agent**: a proven-merged branch is deleted without further
+  confirmation, as this rule asks. Everything else (unmerged, closed PR, no PR
+  found, unpushed commits) is reported to the user and left alone. The agent still
+  never merges a pull request.
+
 ## Don'ts
 
 - Don't `git push` (including `--force`) to `main`, `staging`, or `dev`
@@ -83,6 +116,8 @@ per-project format are in [releases.md](./releases.md).
 - Don't open a PR from `dev` to `main` in a repo that has a `staging` branch.
 - Don't assume `staging` exists without checking; a repo without it uses
   `dev -> main`.
+- Don't leave a merged branch behind, local or remote, and don't delete a branch before its merge is proven (the PR state, or `git branch --merged`).
+- Don't delete `main`, `staging` or `dev`, the branch you are on, or a branch with unmerged work or commits that exist nowhere else.
 - Don't invent a hotfix flow beyond "it's the one exception allowed to
   bypass part of the normal flow" unless the user specifies one for this
   project.
