@@ -117,3 +117,11 @@ Title and body differ by kind of PR:
 The PR URL, its target branch, and — for a promotion PR — the commit range
 it carries. If step 1 stopped you on uncommitted changes or step 2 stopped
 you on `main`, say that instead and don't proceed further.
+
+## 7. After the merge
+
+This skill never merges. Once the user says the PR is merged, or a later
+session finds it merged, delete the branch (local and remote) as
+[`branch-workflow.md`](../../rules/git/branch-workflow.md) says: prove the merge
+with the PR state first, never delete a trunk or unmerged work. Mention in the
+report that the branch is to be deleted after the merge.
