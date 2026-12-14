@@ -5,19 +5,21 @@
 Two entries drive the Docker environment of the repo. The usage for people is in [docs/docker.md](../../docs/docker.md); this file is how the code is organized and what every project must provide.
 
 - `setup.ts` (`bun run script:setup-project`): a menu of the projects in `projects.json` and the extras (monitoring). It creates `development-net`, stops what runs, and runs `docker compose --profile <chosen> up -d` from the root. With nothing selected, it asks to bring every container down.
-- `test.ts` (`bun run script:test-project [project|all] [script] [--keep]`): runs the tests of each project that has a `docker-compose.test.yml`, each in its own stack. It builds the test image, starts the stack, waits for `tests-runner`, prints the last 100 log lines on failure, and brings the stack down unless `--keep`.
+- `test.ts` (`bun run script:test-project [project|all] [script] [--keep] [--build-only | --no-build]`): runs the tests of each project that has a `docker-compose.test.yml`, each in its own stack. It builds the test image, starts the stack, waits for `tests-runner`, prints the last 100 log lines on failure, and brings the stack down unless `--keep`. `--build-only` stops after the build and `--no-build` skips it: the CI builds once and runs each suite on the image. The CI calls this entry and has no Docker logic of its own, so a change to how a project is built or tested is made only here. It runs without `bun install` (the prompt is loaded only when no project is given).
+
+- `build.ts` (`bun run script:build-project [project] [--tag name]... [--push] [--build-env file]`): builds the `production` stage of the project's `Dockerfile` with the root as context (`docker buildx build`). Without `--push` the image is loaded into the local Docker (tagged `<id>:local` unless `--tag` is given), to run it or analyze it. The release pipeline's `build-image` job calls this entry, so the image is built the same way everywhere. It is not a test: it has nothing to do with `test.ts`.
 
 ## Layout
 
 ```
 projects.json (root)   the projects: id, name, description, path, and the release ids (dokploy, phase) read by CI
 scripts/docker/
-  setup.ts, test.ts    entries: only compose what is in utils/
+  setup.ts, test.ts, build.ts   entries: only compose what is in utils/
   constants/           values: projects (read from projects.json), root dir, test stack names, DNS hint
   types/               shared types, one per file
   utils/docker/        builds or runs a docker command: args, envs, run-compose (the only place that calls `docker compose`), network, down
   utils/terminal/      steps that talk to the user in the terminal (prompts, cancel, stop everything)
-  utils/               flow and functional helpers: find the test projects, run the tests of one project
+  utils/               flow and functional helpers: find the test projects and the projects with a Dockerfile, run the tests of one project
 ```
 
 - One function per file. Tests sit next to the file they test (`*.test.ts`) and run with `bun run test:scripts`.
@@ -34,7 +36,7 @@ scripts/docker/
 - A command for `docker`: a file in `utils/docker/`, using `runCompose`.
 - A question or a step the user sees: a file in `utils/terminal/`.
 - Anything else that works on the projects: a file in `utils/`, named for what it does.
-- Don't call `docker` directly from the entries; go through `runCompose`.
+- Don't call `docker` directly from the entries; go through `runCompose` (compose) or `runDocker` (`docker buildx build`).
 
 ## Standard of a project
 

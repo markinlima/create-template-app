@@ -1,40 +1,31 @@
-import * as p from "@clack/prompts";
-
 import { ROOT_DIR } from "./constants/root-dir";
-import { DEFAULT_TEST_TARGET } from "./constants/test-stack";
 import { findTestProjects } from "./utils/find-test-projects";
+import { parseTestArgs } from "./utils/parse-test-args";
 import { runAppTests } from "./utils/run-app-tests";
-import { handleCancel } from "./utils/terminal/handle-cancel";
 
 const ALL = "all";
 
 /**
- * Runs the tests of the projects in Docker, each in a stack of its own. Run with `bun run script:test-project [project|all] [script] [--keep]`:
- * the project (asked when missing), the script of the project to run (`test:all` by default) and `--keep` to leave the stack up.
+ * Runs the tests of the projects in Docker, each in a stack of its own. Run with
+ * `bun run script:test-project [project|all] [script] [--keep] [--build-only | --no-build]`: the project (asked when missing), the script
+ * of the project to run (`test:all` by default), `--keep` to leave the stack up, `--build-only` to build the test image and stop and
+ * `--no-build` to run on an image that is already built. The CI uses the same entry, so a project is tested the same way everywhere.
  */
 async function test() {
-  const args = Bun.argv.slice(2).filter((arg) => !arg.startsWith("--"));
-  const keep = Bun.argv.includes("--keep");
-  const target = args[1] ?? DEFAULT_TEST_TARGET;
+  const {
+    project: requested,
+    target,
+    keep,
+    build,
+  } = parseTestArgs(Bun.argv.slice(2));
   const projects = await findTestProjects();
 
-  let choice = args[0];
+  let choice = requested;
 
   if (!choice) {
-    const answer = await p.select<string>({
-      message: "Os testes de qual projeto?",
-      options: [
-        ...projects.map((project) => ({
-          value: project.id,
-          label: project.name,
-          hint: project.path,
-        })),
-        { value: ALL, label: "Todos" },
-      ],
-    });
-
-    handleCancel(answer);
-    choice = answer;
+    // NOTE: loaded here because the CI runs this script without installing the dependencies, and it always passes the project.
+    const { chooseProject } = await import("./utils/terminal/choose-project");
+    choice = await chooseProject(projects, ALL);
   }
 
   const ids = projects.map((project) => project.id);
@@ -42,9 +33,8 @@ async function test() {
     choice === ALL
       ? projects
       : projects.filter((project) => project.id === choice);
-  const unknown = choice !== ALL && selected.length === 0;
 
-  if (unknown) {
+  if (selected.length === 0) {
     console.error(
       `"${choice}" não tem testes em Docker. Projetos: ${ids.join(", ")}.`,
     );
@@ -54,13 +44,14 @@ async function test() {
   const failed: string[] = [];
 
   for (const project of selected) {
-    console.log(`\n▶ ${project.id}: ${target}`);
+    console.log(`\n▶ ${project.id}: ${build === "only" ? "build" : target}`);
 
     const exitCode = await runAppTests({
       project,
       target,
       root: ROOT_DIR,
       keep,
+      build,
     });
 
     if (exitCode !== 0) {
