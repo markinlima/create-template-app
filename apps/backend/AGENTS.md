@@ -48,7 +48,8 @@ Run from `apps/backend`:
 - `bun run db:generate -- <name>`: a new migration after a change in `packages/backend/db/src/schema`.
 - `bun run db:migrate`: applies the pending migrations.
 - `bun run ts:check`: type-check. `bun run lint`: type-check + Biome, after every change.
-- `bun run docker:build`: the production image (from the repo root as context).
+- `bun run docker:build`: the production image (`scripts/docker/build.ts`, the same entry the release uses; `--tag`, `--push`).
+- `bun run docker:test [script]`: the tests in their Docker stack (`scripts/docker/test.ts`).
 
 ## Running it locally
 

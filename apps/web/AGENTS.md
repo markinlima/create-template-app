@@ -29,7 +29,8 @@ Run from this folder:
 - `bun run ts:check` — TypeScript; `bun run lint` — Biome (run after every change); `bun run test` — `bun test` (unit tests in `src/`, `server/` and `scripts/`); `bun run test:integration` builds the app, starts the server of the build and asks it; `bun run test:all` runs both
 - `bun run tool:kubb` — regenerate the API layer; `bun run script:generate-openapi` — pull a fresh `openapi.json` from the backend
 - `bun run script:optimize-images` — convert images to WebP and regenerate image types
-- `bun run docker:build` — build the production image (from the repo root as context)
+- `bun run docker:build` — build the production image (`scripts/docker/build.ts`, the same entry the release uses; `--tag`, `--push`, `--build-env <file>`)
+- `bun run docker:test [script]` — run the tests in their Docker stack (`scripts/docker/test.ts`)
 
 ## Libs
 

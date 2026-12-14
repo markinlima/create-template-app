@@ -32,12 +32,27 @@ bun run script:test-project backend                 # the whole suite (test:all)
 bun run script:test-project web test:unit           # one script of the app
 bun run script:test-project all test:e2e --keep     # every app; --keep leaves the stack up
 cd apps/web && bun run docker:test test:integration # the same, from inside an app
+bun run script:test-project web --build-only        # only build the test image
+bun run script:test-project web test:unit --no-build  # run on an image that is already built
 ```
+
+The CI runs this same entry (`--build-only` once, then `--no-build` per suite), so there is one Docker logic for local and CI.
 
 - The script of the app (`test:all` by default) is any script of its `package.json`: `test:unit`, `test:integration`, `test:e2e`, `lint`, `ts:check`.
 - Every run builds the test image, starts the stack, waits for the `tests-runner`, shows the last 100 log lines when it fails, and brings the stack down. The exit code is the one of the runner.
 - The runner reads `.env.test` of the app (committed, test values only). The services start with the database `app_test`, and the backend applies its migrations before the suite.
 - A service a test stack needs lists the profile of the app in `docker-compose.services.yml` (`backend-test`), so the script only turns on `<app>-test`.
+
+The production image has its own entry, not tied to the tests, to build it for a look or a push:
+
+```bash
+bun run script:build-project                        # pick the project from a menu
+bun run script:build-project web --build-env .env.build   # tag web:local, build-time envs as a secret
+bun run script:build-project backend --tag me/apps:backend-dev --push
+```
+
+Every app also has `docker:build` and `docker:test` in its `package.json`, which call these entries with its id
+(`cd apps/web && bun run docker:test test:unit`). The release pipeline builds with the same entry (`--push`).
 
 ## The projects
 
@@ -61,4 +76,4 @@ A deployed project also has its release ids in the same entry: `dokploy` (the Do
 
 ## The scripts
 
-Both live in `scripts/docker/`, a small `src` with `constants/`, `types/` and `utils/`, one function per file. `setup.ts` and `test.ts` are the entries; they only compose what is in `utils/`. The helpers that build or run a `docker` command are in `utils/docker/` (`runCompose` is the one place that calls `docker compose`). `bun run test:scripts` runs their tests.
+Both live in `scripts/docker/`, a small `src` with `constants/`, `types/` and `utils/`, one function per file. `setup.ts`, `test.ts` and `build.ts` are the entries; they only compose what is in `utils/`. The helpers that build or run a `docker` command are in `utils/docker/` (`runCompose` is the one place that calls `docker compose`). `bun run test:scripts` runs their tests.
