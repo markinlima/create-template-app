@@ -7,10 +7,6 @@ on:
         description: "App to build (its workspace name, also the image tag prefix)"
         required: true
         type: string
-      path:
-        description: "App folder, holding its Dockerfile (e.g. apps/web)"
-        required: true
-        type: string
       ref:
         description: "Git ref to build (e.g. refs/tags/web-v1.0.5), so the image holds exactly the released code"
         required: true
@@ -53,8 +49,7 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
-      - if: inputs.phase-app-id != ''
-        uses: ./.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           install: false
 
@@ -76,20 +71,20 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       # ? Every app shares the <user>/apps repository: the tag holds the app, plus a floating latest/rc-latest.
+      # ? The build is the one of `bun run script:build-project` (scripts/docker), so CI and a developer build an image the same way.
+      # ? No layer cache: the GitHub Actions cache is only readable by the same ref, and every release is a new tag.
       - name: Build and push the image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ${{ inputs.path }}/Dockerfile
-          target: production
-          pull: true
-          push: true
-          tags: |
-            ${{ secrets.DOCKER_USERNAME }}/apps:${{ inputs.app }}-${{ inputs.version }}
-            ${{ secrets.DOCKER_USERNAME }}/apps:${{ inputs.app }}-${{ inputs.is-rc && 'rc-latest' || 'latest' }}
-          secret-files: ${{ steps.phase.outputs.path && format('build-env={0}', steps.phase.outputs.path) || '' }}
-          cache-from: type=gha,scope=${{ inputs.app }}-production
-          cache-to: type=gha,mode=max,scope=${{ inputs.app }}-production
+        env:
+          APP: ${{ inputs.app }}
+          REPOSITORY: ${{ secrets.DOCKER_USERNAME }}/apps
+          VERSION: ${{ inputs.version }}
+          FLOATING: ${{ inputs.is-rc && 'rc-latest' || 'latest' }}
+          BUILD_ENV: ${{ steps.phase.outputs.path }}
+        run: >
+          bun scripts/docker/build.ts "$APP" --push
+          --tag "$REPOSITORY:$APP-$VERSION"
+          --tag "$REPOSITORY:$APP-$FLOATING"
+          ${BUILD_ENV:+--build-env "$BUILD_ENV"}
 
       - name: Remove the build env file
         if: always() && steps.phase.outputs.path != ''

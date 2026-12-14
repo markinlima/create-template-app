@@ -1,8 +1,8 @@
 name: "Reusable - App Tests"
 
-# ? One job per app with a Docker test stack: its test images are built once (a plain `docker build`, no layer cache: the
-# ? GitHub Actions cache is only readable by the same ref, so it was written on every run and read on almost none) and every
-# ? requested suite runs on them.
+# ? One job per app with a Docker test stack: its test image is built once (no layer cache: the GitHub Actions cache is only
+# ? readable by the same ref, so it was written on every run and read on almost none) and every requested suite runs on it.
+# ? Build and run go through scripts/docker (the same entry as `bun run script:test-project`), so CI and local share one logic.
 on:
   workflow_call:
     inputs:
@@ -75,6 +75,5 @@ jobs:
       - name: Build the test images and run ${{ matrix.app.suites }}
         env:
           APP_NAME: ${{ matrix.app.name }}
-          APP_PATH: ${{ matrix.app.path }}
           SUITES: ${{ matrix.app.suites }}
         run: bun .github/scripts/run-app-tests.ts

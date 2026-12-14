@@ -8,7 +8,6 @@ const workspaces: Workspace[] = [
     name: "backend",
     path: "apps/backend",
     scripts: {
-      "docker:test": "compose up",
       "test:integration": "x",
       "test:e2e": "x",
     },
@@ -16,7 +15,7 @@ const workspaces: Workspace[] = [
   {
     name: "moderation",
     path: "workers/moderation",
-    scripts: { "docker:test": "compose up", "test:unit": "x" },
+    scripts: { "test:unit": "x" },
   },
   {
     name: "@shared/utils",
@@ -25,10 +24,14 @@ const workspaces: Workspace[] = [
   },
 ];
 
-describe("selectTargets", () => {
+describe("app-tests: selectTargets", () => {
   it("should keep only apps with a Docker test stack and the suites they have", () => {
     expect(
-      selectTargets({ workspaces, suites: ["unit", "integration", "e2e"] }),
+      selectTargets({
+        workspaces,
+        testIds: ["backend", "moderation"],
+        suites: ["unit", "integration", "e2e"],
+      }),
     ).toEqual([
       { name: "backend", path: "apps/backend", suites: "integration,e2e" },
       { name: "moderation", path: "workers/moderation", suites: "unit" },
@@ -36,23 +39,39 @@ describe("selectTargets", () => {
   });
 
   it("should drop an app that has none of the requested suites", () => {
-    expect(selectTargets({ workspaces, suites: ["unit"] })).toEqual([
+    expect(
+      selectTargets({
+        workspaces,
+        testIds: ["backend", "moderation"],
+        suites: ["unit"],
+      }),
+    ).toEqual([
       { name: "moderation", path: "workers/moderation", suites: "unit" },
     ]);
   });
 
   it("should restrict to the given names", () => {
     expect(
-      selectTargets({ workspaces, names: ["backend"], suites: ["e2e"] }),
+      selectTargets({
+        workspaces,
+        testIds: ["backend", "moderation"],
+        names: ["backend"],
+        suites: ["e2e"],
+      }),
     ).toEqual([{ name: "backend", path: "apps/backend", suites: "e2e" }]);
   });
 
   it("should reject an unknown app or suite", () => {
     expect(() =>
-      selectTargets({ workspaces, names: ["nope"], suites: ["unit"] }),
+      selectTargets({
+        workspaces,
+        testIds: [],
+        names: ["nope"],
+        suites: ["unit"],
+      }),
     ).toThrow("Unknown workspace(s): nope");
-    expect(() => selectTargets({ workspaces, suites: ["smoke"] })).toThrow(
-      "Unknown suite(s): smoke",
-    );
+    expect(() =>
+      selectTargets({ workspaces, testIds: [], suites: ["smoke"] }),
+    ).toThrow("Unknown suite(s): smoke");
   });
 });

@@ -1,11 +1,12 @@
 import { ALL_SUITES } from "../../constants/all-suites";
-import { DOCKER_TEST_SCRIPT } from "../../constants/docker-test-script";
 import type { AppTarget } from "../../types/app-target";
 import type { Workspace } from "../../types/workspace";
 import { CiError } from "../github/ci-error";
 
 export interface SelectTargetsOptions {
   workspaces: Workspace[];
+  /** Ids of the projects with a Docker test stack (see `findTestProjects` in `scripts/docker`). */
+  testIds: string[];
   /** Names to keep. Undefined keeps every workspace. */
   names?: string[];
   /** Suites requested. An app only runs the ones it has a `test:<suite>` script for. */
@@ -16,11 +17,11 @@ export interface SelectTargetsOptions {
  * Selects the apps whose Docker test stack runs, with the suites each one has.
  *
  * @param options - See {@link SelectTargetsOptions}.
- * @returns One target per app with a `docker:test` script and at least one requested suite.
+ * @returns One target per app with a test stack and at least one requested suite.
  * @throws {CiError} When a name or a suite is unknown.
  */
 export function selectTargets(options: SelectTargetsOptions): AppTarget[] {
-  const { workspaces, names, suites } = options;
+  const { workspaces, testIds, names, suites } = options;
 
   const unknown = (names ?? []).filter(
     (name) => !workspaces.some((workspace) => workspace.name === name),
@@ -38,7 +39,7 @@ export function selectTargets(options: SelectTargetsOptions): AppTarget[] {
 
   return workspaces
     .filter((workspace) => !names || names.includes(workspace.name))
-    .filter((workspace) => !!workspace.scripts[DOCKER_TEST_SCRIPT])
+    .filter((workspace) => testIds.includes(workspace.name))
     .map((workspace) => ({
       name: workspace.name,
       path: workspace.path,

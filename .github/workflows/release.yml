@@ -62,7 +62,6 @@ jobs:
       cancel-in-progress: false
     with:
       app: ${{ needs.prepare.outputs.app }}
-      path: ${{ needs.prepare.outputs.path }}
       ref: ${{ needs.prepare.outputs.ref }}
       version: ${{ needs.prepare.outputs.version }}
       is-rc: ${{ needs.prepare.outputs.is-rc == 'true' }}

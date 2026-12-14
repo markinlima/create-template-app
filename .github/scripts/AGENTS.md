@@ -16,7 +16,7 @@ utils/<concern>/      functions, one per file, grouped by concern:
   workspaces/         reads the workspaces without installing anything
   release/            tag parsing, release config, the release branch check
   phase/              downloads the Phase CLI and exports the build envs
-  app-tests/          the apps with a Docker test stack: selection, images, suites
+  app-tests/          the apps with a Docker test stack: selection, and the calls to the root Docker script
   dokploy/            the deploy request
 utils/parse-list.ts   a generic helper, at the root of utils/
 ```
@@ -24,6 +24,8 @@ utils/parse-list.ts   a generic helper, at the root of utils/
 - One function per file. A test sits next to its file (`<name>.test.ts`) and runs with `bun test`.
 - An options type used by one function is exported from that function's file. A type shared by several files goes to `types/`.
 - Expected failures throw `CiError`. `main()` prints them as `::error::` and exits with 1.
+- Which projects have a Docker test stack is decided by `scripts/docker` (`findTestProjects`), which the CI imports instead of repeating the rule.
+- The CI has no Docker logic: it calls `scripts/docker/test.ts` (`bun run script:test-project`) with `--build-only` once and `--no-build` per suite. Change how a project is built or tested there, never here.
 
 ## Adding a step
 
